@@ -1,0 +1,18 @@
+@import './Color_Base/base.css';
+@import './Color_Base/semantic.css';
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body,
+.sbdocs,
+.sbdocs * {
+  font-family: 'Lexend Deca', sans-serif !important;
+}
+
+code,
+code * {
+  font-family: ui-monospace, Consolas, monospace !important;
+}

@@ -1,0 +1,35 @@
+:root {
+  --base-Black: #131313;
+  --base-Black-transparent-0: rgba(19, 19, 19, 0);
+  --base-Black-transparent-5: rgba(19, 19, 19, 0.05);
+  --base-Black-transparent-10: rgba(19, 19, 19, 0.1);
+  --base-Black-transparent-15: rgba(19, 19, 19, 0.15);
+  --base-Black-transparent-20: rgba(19, 19, 19, 0.2);
+  --base-Black-transparent-25: rgba(19, 19, 19, 0.25);
+  --base-Black-transparent-30: rgba(19, 19, 19, 0.3);
+  --base-Black-transparent-40: rgba(19, 19, 19, 0.4);
+  --base-Black-transparent-50: rgba(19, 19, 19, 0.5);
+  --base-Black-transparent-70: rgba(19, 19, 19, 0.7);
+  --base-White: #FFFFFF;
+  --base-White-transparent-0: rgba(255, 255, 255, 0);
+  --base-White-transparent-5: rgba(255, 255, 255, 0.05);
+  --base-White-transparent-10: rgba(255, 255, 255, 0.1);
+  --base-White-transparent-15: rgba(255, 255, 255, 0.15);
+  --base-White-transparent-20: rgba(255, 255, 255, 0.2);
+  --base-White-transparent-25: rgba(255, 255, 255, 0.25);
+  --base-White-transparent-30: rgba(255, 255, 255, 0.3);
+  --base-White-transparent-40: rgba(255, 255, 255, 0.4);
+  --base-White-transparent-50: rgba(255, 255, 255, 0.5);
+  --base-White-transparent-70: rgba(255, 255, 255, 0.7);
+  --base-BgBackground: #ECEFF3;
+  --base-BgBackground-transparent-0: rgba(236, 239, 243, 0);
+  --base-BgBackground-transparent-5: rgba(236, 239, 243, 0.05);
+  --base-BgBackground-transparent-10: rgba(236, 239, 243, 0.1);
+  --base-BgBackground-transparent-15: rgba(236, 239, 243, 0.15);
+  --base-BgBackground-transparent-20: rgba(236, 239, 243, 0.2);
+  --base-BgBackground-transparent-25: rgba(236, 239, 243, 0.25);
+  --base-BgBackground-transparent-30: rgba(236, 239, 243, 0.3);
+  --base-BgBackground-transparent-40: rgba(236, 239, 243, 0.4);
+  --base-BgBackground-transparent-50: rgba(236, 239, 243, 0.5);
+  --base-BgBackground-transparent-70: rgba(236, 239, 243, 0.7);
+}

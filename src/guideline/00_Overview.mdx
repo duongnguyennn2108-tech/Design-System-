@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { GuideCards } from './GuideCards';
+
+<Meta title="Guideline/Overview" />
+
+<Unstyled>
+  <GuideCards
+    title="Guideline"
+    intro="How to apply the design system consistently across themes, layouts and platforms."
+    cards={[
+      { title: 'Theme', text: 'How light, dark and brand themes are applied through tokens.', href: './?path=/docs/guideline-theme--docs' },
+      { title: 'Layout', text: 'Grid, spacing and breakpoints for building pages.', href: './?path=/docs/guideline-layout--docs' },
+      { title: 'Mobile App', text: 'Rules for touch targets, navigation and native patterns.', href: './?path=/docs/guideline-mobile-app--docs' },
+    ]}
+  />
+</Unstyled>
