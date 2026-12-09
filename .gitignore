@@ -29,3 +29,7 @@ storybook-static
 tokens-backup-*
 debug-storybook.log
 storybook-static
+
+tokens-backup-*
+debug-storybook.log
+storybook-static
