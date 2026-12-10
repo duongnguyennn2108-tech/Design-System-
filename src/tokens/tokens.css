@@ -46,3 +46,9 @@ body,
   font-weight: 600 !important;
   line-height: 24px !important;
 }
+
+/* Nen cho tat ca cac trang docs va canvas */
+body,
+.sbdocs.sbdocs-wrapper {
+  background: #eceff3 !important;
+}
