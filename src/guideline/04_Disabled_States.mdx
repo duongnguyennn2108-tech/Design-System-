@@ -1,4 +1,5 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks';
+import { UsageCards } from './UsageCards';
 import * as ButtonStories from '../components/Button/Button.stories';
 
 <Meta title="Hướng dẫn/Trạng thái vô hiệu" />
@@ -7,13 +8,20 @@ import * as ButtonStories from '../components/Button/Button.stories';
 
 Trạng thái disabled cho người dùng biết một thành phần đang có nhưng **tạm thời không dùng được**, ví dụ nút "Lưu" khi form chưa nhập đủ.
 
-## Khi nào dùng
-- Hành động chưa thực hiện được vì thiếu điều kiện (form chưa hợp lệ, chưa chọn mục nào).
-- Hành động đang bị khoá tạm thời (đang xử lý, đang chờ phản hồi).
+## Khi nào dùng và không dùng
 
-## Khi nào không dùng
-- Người dùng không có quyền dùng tính năng: **ẩn** thành phần đi thay vì disable.
-- Cần giải thích lý do bị khoá mà không có chỗ hiển thị: cân nhắc để nút bấm được và báo lỗi khi bấm.
+<Unstyled>
+  <UsageCards
+    dos={[
+      'Hành động chưa thực hiện được vì thiếu điều kiện (form chưa hợp lệ, chưa chọn mục nào).',
+      'Hành động đang bị khoá tạm thời (đang xử lý, đang chờ phản hồi).',
+    ]}
+    donts={[
+      'Người dùng không có quyền dùng tính năng: ẩn thành phần đi thay vì disable.',
+      'Cần giải thích lý do bị khoá mà không có chỗ hiển thị: để nút bấm được và báo lỗi khi bấm.',
+    ]}
+  />
+</Unstyled>
 
 ## Quy tắc hiển thị
 | Thuộc tính | Giá trị |
