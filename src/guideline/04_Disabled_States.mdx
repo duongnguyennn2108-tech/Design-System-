@@ -1,12 +1,81 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks';
 import { UsageCards } from './UsageCards';
 import * as ButtonStories from '../components/Button/Button.stories';
+import validateVideo from './assets/validate-khi-bam-luu.mp4';
 
 <Meta title="Hướng dẫn/Trạng thái vô hiệu" />
 
-# Trạng thái vô hiệu (Disabled states)
+<div className="page-title">
 
-Trạng thái disabled cho người dùng biết một thành phần đang có nhưng **tạm thời không dùng được**, ví dụ nút "Lưu" khi form chưa nhập đủ.
+# Disabled states
+
+</div>
+
+Trạng thái vô hiệu hóa (disabled state) khiến một thành phần hiển thị trên giao diện nhưng không thể tương tác. Trạng thái này hữu ích trong việc ngăn ngừa lỗi và định hướng người dùng; tuy nhiên, nếu sử dụng không đúng cách, nó có thể gây ảnh hưởng tiêu cực đến trải nghiệm người dùng, tạo cảm giác khó chịu và dẫn đến các vấn đề về khả năng truy cập.
+
+## 1. Các nguyên tắc chính
+
+### 1. Informative
+
+Trạng thái disabled phải cho người dùng biết rõ vì sao thành phần đang bị khoá và cần làm gì để mở khoá.
+
+- Hiển thị lý do ngay gần thành phần, ví dụ dòng chữ "Nhập email để tiếp tục" dưới nút bấm.
+- Có thể dùng tooltip để giải thích, nhưng không phụ thuộc hoàn toàn vào tooltip vì thiết bị cảm ứng không có hover.
+- Trạng thái disabled phải dễ phân biệt với trạng thái thường, không chỉ dựa vào màu sắc.
+
+### 2. Avoid hiding functionality
+
+Hạn chế dùng disabled khi có cách khác tốt hơn, vì disabled dễ làm người dùng bối rối và khó tiếp cận.
+
+- Tránh disable nút gửi form chỉ vì form chưa hợp lệ: để nút bấm được, rồi báo lỗi cụ thể ở từng trường.
+- Tránh disable tính năng mà người dùng không có quyền dùng: ẩn thành phần đó đi.
+- Tránh để thành phần disabled trong thời gian dài mà không có phản hồi: dùng trạng thái loading nếu đang xử lý.
+
+## 2. Các phương án thay thế cho trạng thái Disabled State
+
+Phần này nêu ra các giải pháp phổ biến mà bạn có thể sử dụng thay cho trạng thái vô hiệu hóa (disabled states), nhằm đảm bảo trải nghiệm người dùng luôn trực quan, dễ tiếp cận và giàu thông tin.
+
+### 1. Cho phép bấm và báo lỗi
+
+Giữ nút ở trạng thái bình thường. Khi người dùng bấm mà chưa đủ điều kiện, hiển thị lỗi cụ thể ngay tại trường cần sửa.
+
+### 2.1 Xác thực biểu mẫu
+
+Khi người dùng cần chỉnh sửa hoặc nhập dữ liệu trước khi tiếp tục, hãy tránh vô hiệu hóa các thao tác trên biểu mẫu, chẳng hạn như nút gửi (submit). Một nút bị vô hiệu hóa sẽ không cho người dùng biết họ còn thiếu thông tin gì hoặc cần sửa lỗi ra sao; điều này tạo cảm giác như đang đâm đầu vào một bức tường. Thay vào đó, hãy giữ cho nút đó luôn ở trạng thái hoạt động và hiển thị các thông báo hữu ích sau khi người dùng cố gắng gửi biểu mẫu. Cách làm này rõ ràng hơn, dễ tiếp cận hơn và mang lại trải nghiệm mượt mà hơn.
+
+- Dùng cho form: nút "Gửi" luôn bấm được, bấm vào thì đánh dấu các trường còn thiếu.
+
+<video
+  src={validateVideo}
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  style={{ width: '100%', borderRadius: 8, border: '1px solid #e5e7eb', margin: '8px 0 16px' }}
+/>
+
+### 2. Trạng thái loading
+
+Khi hành động đang được xử lý, đổi nút sang trạng thái loading (biểu tượng xoay, chữ "Đang lưu...") thay vì chỉ làm mờ nút.
+
+- Người dùng biết hệ thống đang làm việc và không bấm lặp lại.
+
+### 3. Hiển thị lý do kèm hướng dẫn
+
+Nếu bắt buộc phải khoá, đặt một dòng chữ ngắn ngay cạnh thành phần, nói rõ lý do và cách mở khoá.
+
+- Ví dụ: "Chọn ít nhất 1 sản phẩm để thanh toán".
+
+### 4. Trạng thái read-only
+
+Với dữ liệu người dùng được xem nhưng không được sửa, dùng read-only thay vì disabled.
+
+- Nội dung vẫn đọc được, chọn và sao chép được, và vẫn nhận focus bằng bàn phím.
+
+### 5. Ẩn thành phần
+
+Chỉ ẩn khi người dùng sẽ không bao giờ dùng được chức năng đó trong ngữ cảnh hiện tại (ví dụ không có quyền). Nếu người dùng có thể mở khoá được, giữ hiển thị để họ biết chức năng tồn tại.
 
 ## Khi nào dùng và không dùng
 
@@ -49,3 +118,4 @@ Trạng thái disabled cho người dùng biết một thành phần đang có n
 <Canvas of={ButtonStories.Disabled} />
 <Canvas of={ButtonStories.SecondaryDisabled} />
 <Canvas of={ButtonStories.AllVariants} />
+
