@@ -14,8 +14,8 @@ export function IconGallery() {
   return (
     <div style={{ fontFamily: 'inherit', color: '#111827' }}>
       <input
-        aria-label="Search icons"
-        placeholder="Search icons..."
+        aria-label="Tìm icon"
+        placeholder="Tìm icon..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, border: '1px solid #d1d5db', marginBottom: 16 }}
@@ -28,7 +28,7 @@ export function IconGallery() {
             style={{ display: 'grid', justifyItems: 'center', gap: 8, padding: 16, border: '1px solid #e5e7eb', borderRadius: 10, background: '#fff', color: '#111827', cursor: 'pointer' }}
           >
             <Icon name={name} />
-            <span style={{ fontSize: 12 }}>{copied === name ? 'Copied!' : name}</span>
+            <span style={{ fontSize: 12 }}>{copied === name ? 'Đã sao chép!' : name}</span>
           </button>
         ))}
       </div>

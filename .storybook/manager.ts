@@ -8,7 +8,7 @@ import { create } from 'storybook/theming';
 addons.setConfig({
   theme: create({
     base: 'light',
-    brandTitle: 'My Design System',
+    brandTitle: 'Design System của tôi',
     fontBase: '"Lexend Deca", sans-serif',
     colorPrimary: '#0768CF',
     colorSecondary: '#0768CF',

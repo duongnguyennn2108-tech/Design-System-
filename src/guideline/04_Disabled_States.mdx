@@ -1,0 +1,51 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks';
+import { UsageCards } from './UsageCards';
+import * as ButtonStories from '../components/Button/Button.stories';
+
+<Meta title="Hướng dẫn/Trạng thái vô hiệu" />
+
+# Trạng thái vô hiệu (Disabled states)
+
+Trạng thái disabled cho người dùng biết một thành phần đang có nhưng **tạm thời không dùng được**, ví dụ nút "Lưu" khi form chưa nhập đủ.
+
+## Khi nào dùng và không dùng
+
+<Unstyled>
+  <UsageCards
+    dos={[
+      'Hành động chưa thực hiện được vì thiếu điều kiện (form chưa hợp lệ, chưa chọn mục nào).',
+      'Hành động đang bị khoá tạm thời (đang xử lý, đang chờ phản hồi).',
+    ]}
+    donts={[
+      'Người dùng không có quyền dùng tính năng: ẩn thành phần đi thay vì disable.',
+      'Cần giải thích lý do bị khoá mà không có chỗ hiển thị: để nút bấm được và báo lỗi khi bấm.',
+    ]}
+  />
+</Unstyled>
+
+## Quy tắc hiển thị
+| Thuộc tính | Giá trị |
+|---|---|
+| Độ mờ (opacity) | `0.5` trên toàn bộ thành phần |
+| Con trỏ chuột | `not-allowed` |
+| Màu sắc | Giữ nguyên token của biến thể, không đổi sang màu khác |
+| Hover, focus, active | Không có hiệu ứng |
+
+## Quy tắc code
+- Dùng thuộc tính HTML `disabled` thật trên `<button>`, `<input>`, `<select>`, không chỉ đổi class.
+- Với thành phần không phải thẻ form, dùng `aria-disabled="true"` và chặn sự kiện bấm.
+- Thành phần disabled không nhận focus bằng phím Tab và không gọi `onClick`.
+- Style disabled viết bằng selector `:disabled` hoặc `[aria-disabled='true']`.
+
+```css
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+```
+
+## Khả năng tiếp cận
+- Không dùng màu là cách duy nhất để báo disabled, độ mờ phải đủ phân biệt với trạng thái thường.
+- Nếu có thể, hiển thị lý do bị khoá ở gần thành phần (ví dụ dòng chữ "Nhập email để tiếp tục").
+
+## Ví dụ
+<Canvas of={ButtonStories.Disabled} />
+<Canvas of={ButtonStories.SecondaryDisabled} />
+<Canvas of={ButtonStories.AllVariants} />
