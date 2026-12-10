@@ -16,7 +16,7 @@ export function GuideCards({ title, intro, cards }: { title: string; intro: stri
             >
               <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>{title}</div>
               <div style={{ fontSize: 13, color: '#374151' }}>{text}</div>
-              {!href && <div style={{ fontSize: 11, color: '#6b7280', marginTop: 6 }}>Coming soon</div>}
+              {!href && <div style={{ fontSize: 11, color: '#6b7280', marginTop: 6 }}>Sắp ra mắt</div>}
             </Tag>
           );
         })}

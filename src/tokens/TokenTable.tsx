@@ -27,9 +27,9 @@ export function TokenTable({ css }: { css: string }) {
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr>
-                    <th style={head}>Name</th>
-                    <th style={head}>Value</th>
-                    <th style={{ ...head, textAlign: 'right' }}>Preview</th>
+                    <th style={head}>Tên</th>
+                    <th style={head}>Giá trị</th>
+                    <th style={{ ...head, textAlign: 'right' }}>Xem trước</th>
                   </tr>
                 </thead>
                 <tbody>

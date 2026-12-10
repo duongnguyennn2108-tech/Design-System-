@@ -5,7 +5,7 @@ import { Icon, icons } from './Icon';
 const iconNames = Object.keys(icons);
 
 const meta = {
-  title: 'Components/Icon',
+  title: 'Thành phần/Icon',
   component: Icon,
   tags: ['autodocs'],
   args: { name: iconNames[0] ?? 'check', size: 24 },
@@ -35,6 +35,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  name: 'Mặc định',
   play: async ({ canvasElement }) => {
     const svg = canvasElement.querySelector('svg');
     await expect(svg).not.toBeNull();
@@ -42,9 +43,9 @@ export const Default: Story = {
   },
 };
 
-export const Small: Story = { args: { size: 16 } };
+export const Small: Story = { name: 'Nhỏ', args: { size: 16 } };
 
-export const Large: Story = { args: { size: 48 } };
+export const Large: Story = { name: 'Lớn', args: { size: 48 } };
 
 export const Sizes: Story = {
   name: 'Các kích thước',
