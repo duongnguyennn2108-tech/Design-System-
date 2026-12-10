@@ -5,7 +5,15 @@ const head = { ...cell, borderTop: 'none' };
 const mono = { fontFamily: 'monospace', fontSize: 12 };
 
 const GROUPS: string[] = ["light-gray","dark-gray","primary","purple","pink","secondary","error","warning","success","eerie-black","base"];
-const groupOf = (n: string) => (GROUPS.find((g) => n.startsWith('--' + g + '-')) ?? n).replace(/-/g, ' ');
+// Ten nhom hien thi bang tieng Viet; ten token van giu nguyen
+const LABELS: Record<string, string> = {
+  'light-gray': 'Xám nhạt', 'dark-gray': 'Xám đậm', primary: 'Màu chính', purple: 'Tím', pink: 'Hồng',
+  secondary: 'Màu phụ', error: 'Lỗi', warning: 'Cảnh báo', success: 'Thành công', 'eerie-black': 'Đen tuyền', base: 'Cơ bản',
+};
+const groupOf = (n: string) => {
+  const g = GROUPS.find((g) => n.startsWith('--' + g + '-'));
+  return g ? LABELS[g] : n.replace(/-/g, ' ');
+};
 
 export function TokenTable({ css }: { css: string }) {
   const tokens = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].filter(([, n]) => !n.includes('-transparent-')).map(
@@ -20,7 +28,7 @@ export function TokenTable({ css }: { css: string }) {
         return (
           <section key={group}>
             <p style={{ margin: '0 0 12px' }}>
-              <strong style={{ textTransform: 'capitalize' }}>{group}</strong>
+              <strong>{group}</strong>
               <span style={{ marginLeft: 8, color: '#6b7280' }}>{rows.length}</span>
             </p>
             <div style={{ background: '#fff', borderRadius: 10, overflow: 'hidden', marginBottom: 24 }}>

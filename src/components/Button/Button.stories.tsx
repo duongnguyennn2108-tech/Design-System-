@@ -50,6 +50,7 @@ export const Secondary: Story = {
 };
 
 export const Disabled: Story = {
+  name: 'Vô hiệu',
   args: { disabled: true },
   play: async ({ args, canvas }) => {
     const button = canvas.getByRole('button', { name: 'Lưu' });
@@ -60,7 +61,7 @@ export const Disabled: Story = {
 };
 
 export const SecondaryDisabled: Story = {
-  name: 'Secondary (Disabled)',
+  name: 'Secondary (vô hiệu)',
   args: { variant: 'secondary', disabled: true, children: 'Huỷ' },
 };
 
@@ -88,8 +89,8 @@ export const AllVariants: Story = {
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
       <Button {...args} variant="primary">Primary</Button>
       <Button {...args} variant="secondary">Secondary</Button>
-      <Button {...args} variant="primary" disabled>Primary disabled</Button>
-      <Button {...args} variant="secondary" disabled>Secondary disabled</Button>
+      <Button {...args} variant="primary" disabled>Primary vô hiệu</Button>
+      <Button {...args} variant="secondary" disabled>Secondary vô hiệu</Button>
     </div>
   ),
   parameters: { controls: { disable: true } },
