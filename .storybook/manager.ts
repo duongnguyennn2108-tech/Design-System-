@@ -12,6 +12,6 @@ addons.setConfig({
     fontBase: '"Lexend Deca", sans-serif',
     colorPrimary: '#0768CF',
     colorSecondary: '#0768CF',
-    appBg: '#FFFFFF',
+    appBg: '#F2F9FF',
   }),
 });
