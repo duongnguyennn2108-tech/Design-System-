@@ -28,7 +28,7 @@ const imageOf = (slug: string) => {
 export function Overview() {
   return (
     <div style={{ fontFamily: 'inherit', color: '#111827' }}>
-      <h1 style={{ margin: 0, fontSize: 30, fontWeight: 500 }}>Nền tảng</h1>
+      <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>Nền tảng</h1>
       <p style={{ margin: '4px 0 8px', fontSize: 12 }}>Do nhóm UX duy trì &#183; Cập nhật lần cuối 2026-12-08</p>
       <p style={{ margin: '0 0 24px', fontSize: 14 }}>Những khối nền tảng mà mọi component dùng chung: token, màu sắc, icon và hình minh hoạ.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 12 }}>

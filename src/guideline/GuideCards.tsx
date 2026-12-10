@@ -3,8 +3,8 @@ export type Card = { title: string; text: string; href?: string };
 export function GuideCards({ title, intro, cards }: { title: string; intro: string; cards: Card[] }) {
   return (
     <div style={{ fontFamily: 'inherit', color: '#111827' }}>
-      <h1 style={{ margin: 0, fontSize: 30, fontWeight: 500 }}>{title}</h1>
-      <p style={{ margin: '8px 0 24px', fontSize: 14 }}>{intro}</p>
+      <h1 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>{title}</h1>
+      <p style={{ margin: '8px 0 24px', fontSize: 14, fontWeight: 400 }}>{intro}</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 12 }}>
         {cards.map(({ title, text, href }) => {
           const Tag = href ? 'a' : 'div';
