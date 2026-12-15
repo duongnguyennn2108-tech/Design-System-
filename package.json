@@ -12,9 +12,10 @@
     "build-storybook": "storybook build",
     "storybook:brand-a": "storybook dev -p 6007 -c products/brand-a/.storybook --no-open",
     "storybook:brand-b": "storybook dev -p 6008 -c products/brand-b/.storybook --no-open",
-    "storybook:all": "concurrently -n core,brand-a,brand-b \"npm:storybook\" \"npm:storybook:brand-a\" \"npm:storybook:brand-b\"",
+    "storybook:all": "concurrently -n brand-a,brand-b,core \"npm:storybook:brand-a\" \"npm:storybook:brand-b\" \"npm:storybook:core-after-brands\"",
     "build-storybook:brand-a": "storybook build -c products/brand-a/.storybook -o storybook-static/brand-a",
-    "build-storybook:brand-b": "storybook build -c products/brand-b/.storybook -o storybook-static/brand-b"
+    "build-storybook:brand-b": "storybook build -c products/brand-b/.storybook -o storybook-static/brand-b",
+    "storybook:core-after-brands": "wait-on -t 180000 http-get://localhost:6007/index.json http-get://localhost:6008/index.json && npm run storybook"
   },
   "dependencies": {
     "@fontsource/lexend-deca": "^5.3.1",
@@ -43,6 +44,7 @@
     "storybook": "^11.0.3",
     "typescript": "~6.0",
     "vite": "^8.4.0",
-    "vitest": "latest"
+    "vitest": "latest",
+    "wait-on": "^8.0.5"
   }
 }
