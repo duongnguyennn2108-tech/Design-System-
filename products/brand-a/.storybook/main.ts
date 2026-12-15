@@ -11,5 +11,6 @@ export default defineMain({
     },
     '@storybook/addon-a11y',
   ],
+  staticDirs: ['../public'],
   framework: '@storybook/react-vite',
 });
