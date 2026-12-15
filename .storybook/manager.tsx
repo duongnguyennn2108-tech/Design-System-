@@ -1,0 +1,90 @@
+import '@fontsource/lexend-deca/400.css';
+import '@fontsource/lexend-deca/500.css';
+import '@fontsource/lexend-deca/600.css';
+import '@fontsource/lexend-deca/700.css';
+import React, { useEffect, useState } from 'react';
+import { addons, types, type API } from 'storybook/manager-api';
+import { Select } from 'storybook/internal/components';
+import { create } from 'storybook/theming';
+import { products } from './products';
+
+addons.setConfig({
+  theme: create({
+    base: 'light',
+    brandTitle: 'Design System của tôi',
+    fontBase: '"Lexend Deca", sans-serif',
+    colorPrimary: '#0768CF',
+    colorSecondary: '#0768CF',
+    appBg: '#F2F9FF',
+  }),
+});
+
+// Dropdown chon Storybook tren thanh cong cu: chi hien sidebar cua Storybook dang chon.
+const ADDON_ID = 'design-system/product-switcher';
+const STORAGE_KEY = 'ds-selected-product';
+const options = [
+  { value: 'core', title: 'Design System chung' },
+  ...Object.entries(products).map(([value, { title }]) => ({ value, title })),
+];
+
+// Story thuoc san pham nao: dua vao duong dan file (products/<ten>/...), con lai la design system chung
+const productOf = (importPath = '') => importPath.match(/products\/([^/]+)\//)?.[1] ?? 'core';
+
+const applyFilter = (api: API, selected: string) => {
+  api.setFilter(ADDON_ID, (item: { importPath?: string }) => productOf(item.importPath) === selected);
+
+  // An han cac nhom trong ("No stories found") cua Storybook khong duoc chon
+  const title = options.find((o) => o.value === selected)?.title ?? '';
+  let style = document.getElementById(ADDON_ID);
+  if (!style) {
+    style = document.createElement('style');
+    style.id = ADDON_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent =
+    selected === 'core'
+      ? '[data-testid="sidebar-scroll-area"] > div[data-title] { display: none; }'
+      : `[data-testid="sidebar-scroll-area"] > div:not([data-title="${title}"]) { display: none; }`;
+};
+
+// Mo trang dau tien cua Storybook vua chon
+const openFirstPage = (api: API, selected: string) => {
+  const index = selected === 'core' ? api.getState().index : api.getRefs()[selected]?.index;
+  const first = Object.values(index ?? {}).find((e: any) => e.type === 'docs' || e.type === 'story') as any;
+  if (!first) return;
+  const id = selected === 'core' ? first.id : `${selected}_${first.id}`;
+  api.navigateUrl(`?path=/${first.type === 'docs' ? 'docs' : 'story'}/${id}`, {});
+};
+
+function ProductSwitcher({ api }: { api: API }) {
+  const [selected, setSelected] = useState(() => localStorage.getItem(STORAGE_KEY) || 'core');
+
+  useEffect(() => {
+    applyFilter(api, selected);
+  }, [api, selected]);
+
+  return (
+    <Select
+      ariaLabel="Storybook"
+      padding="small"
+      defaultOptions={selected}
+      options={options}
+      onSelect={(value) => {
+        const next = String(value);
+        localStorage.setItem(STORAGE_KEY, next);
+        setSelected(next);
+        openFirstPage(api, next);
+      }}
+    >
+      Storybook
+    </Select>
+  );
+}
+
+addons.register(ADDON_ID, (api) => {
+  addons.add(ADDON_ID, {
+    type: types.TOOL,
+    title: 'Chọn Storybook',
+    render: () => <ProductSwitcher api={api} />,
+  });
+});
