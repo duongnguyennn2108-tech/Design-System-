@@ -46,3 +46,14 @@ body,
   font-weight: 600 !important;
   line-height: 24px !important;
 }
+
+/* Nen va chu cua trang docs theo theme dang chon */
+.sbdocs.sbdocs-wrapper {
+  background: var(--color-bg);
+}
+.sbdocs.sbdocs-content,
+.sbdocs .sbdocs-content,
+.sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4, .sbdocs h5,
+.sbdocs p, .sbdocs li, .sbdocs td, .sbdocs th {
+  color: var(--color-text) !important;
+}

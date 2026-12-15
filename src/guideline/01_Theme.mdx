@@ -4,14 +4,46 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Theme
 
-Mô tả cách áp dụng theme cho sản phẩm.
-
-## Nguyên tắc
-- Component chỉ dùng token ngữ nghĩa (ví dụ `--color-primary`), không dùng mã màu trực tiếp.
-- Đổi theme bằng thuộc tính `data-theme` trên phần tử gốc.
+Đổi theme bằng nút **Theme** trên thanh công cụ phía trên (biểu tượng mặt trời / mặt trăng). Theme áp dụng cho cả trang story lẫn trang tài liệu.
 
 ## Theme có sẵn
-| Theme | Thuộc tính | Ghi chú |
-|---|---|---|
-| Light | `data-theme="light"` | Mặc định |
-| Dark | `data-theme="dark"` | Nền tối, chữ sáng |
+
+| Theme | Thuộc tính | File | Ghi chú |
+|---|---|---|---|
+| Sáng | `data-theme="light"` | `src/tokens/themes/light.css` | Mặc định |
+| Tối | `data-theme="dark"` | `src/tokens/themes/dark.css` | Nền tối, chữ sáng |
+| Brand Purple | `data-theme="purple"` | `src/tokens/themes/purple.css` | Ví dụ theme thương hiệu, chỉ đổi màu chính |
+
+## Cách token được tổ chức
+
+Có 3 tầng, component chỉ được dùng tầng thứ 2:
+
+1. **Token nền tảng** (`src/tokens/Color_Base`): bảng màu gốc như `--primary-600`, `--eerie-black-600`. Không phụ thuộc theme.
+2. **Token ngữ nghĩa** (`src/tokens/themes/*.css`): tên theo mục đích như `--color-primary`, `--color-bg`, `--color-text`. Mỗi theme gán lại giá trị cho các token này.
+3. **Component** (`Button.css`...): chỉ dùng token ngữ nghĩa, ví dụ `background: var(--color-primary)`.
+
+## Danh sách token ngữ nghĩa
+
+| Token | Dùng cho |
+|---|---|
+| `--color-primary` | Màu chính: nút chính, link |
+| `--color-primary-hover` | Màu chính khi hover |
+| `--color-danger` | Lỗi, hành động nguy hiểm |
+| `--color-bg` | Nền trang |
+| `--color-surface` | Nền thẻ, khung |
+| `--color-border` | Viền |
+| `--color-text` | Chữ chính |
+| `--color-text-muted` | Chữ phụ |
+
+## Thêm một theme mới
+
+1. Tạo file `src/tokens/themes/ten-theme.css` với selector `[data-theme='ten-theme']`. Chỉ cần ghi những token khác với theme Sáng.
+2. Import file đó trong `src/tokens/Color_Base/semantic.css`.
+3. Thêm một dòng vào `src/tokens/themes/index.ts` để theme hiện trên thanh công cụ.
+
+## Nguyên tắc
+
+- Component không dùng mã màu trực tiếp (`#fff`) hay token nền tảng (`--primary-600`), chỉ dùng token ngữ nghĩa.
+- Theme mới chỉ ghi đè token ngữ nghĩa, không sửa file component.
+- Khi thêm token ngữ nghĩa mới, phải khai báo giá trị cho **mọi** theme (ít nhất là Sáng và Tối).
+- Kiểm tra component ở tất cả theme bằng nút Theme trước khi hoàn tất.

@@ -1,0 +1,12 @@
+/* Theme: Sang (mac dinh). Chi map token nen tang -> token ngu nghia. */
+:root,
+[data-theme='light'] {
+  --color-primary: var(--primary-600);
+  --color-primary-hover: var(--primary-700);
+  --color-danger: var(--error-600);
+  --color-bg: var(--base-White);
+  --color-surface: var(--base-White);
+  --color-border: var(--base-Black-transparent-10);
+  --color-text: var(--eerie-black-600);
+  --color-text-muted: var(--eerie-black-500);
+}
