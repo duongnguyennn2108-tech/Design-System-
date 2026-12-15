@@ -1,0 +1,5 @@
+/* Token rieng cua Brand A: ghi de token ngu nghia cua design system chung */
+:root {
+  --color-primary: var(--primary-600);
+  --color-primary-hover: var(--primary-700);
+}

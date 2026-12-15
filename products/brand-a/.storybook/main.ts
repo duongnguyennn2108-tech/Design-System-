@@ -1,0 +1,15 @@
+import { defineMain } from '@storybook/react-vite/node';
+import remarkGfm from 'remark-gfm';
+
+// Storybook rieng cua Brand A. Chay: npm run storybook:brand-a (cong 6007)
+export default defineMain({
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  addons: [
+    {
+      name: '@storybook/addon-docs',
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
+    '@storybook/addon-a11y',
+  ],
+  framework: '@storybook/react-vite',
+});

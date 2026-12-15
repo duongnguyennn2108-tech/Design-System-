@@ -9,7 +9,12 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "storybook:brand-a": "storybook dev -p 6007 -c products/brand-a/.storybook --no-open",
+    "storybook:brand-b": "storybook dev -p 6008 -c products/brand-b/.storybook --no-open",
+    "storybook:all": "concurrently -n core,brand-a,brand-b \"npm:storybook\" \"npm:storybook:brand-a\" \"npm:storybook:brand-b\"",
+    "build-storybook:brand-a": "storybook build -c products/brand-a/.storybook -o storybook-static/brand-a",
+    "build-storybook:brand-b": "storybook build -c products/brand-b/.storybook -o storybook-static/brand-b"
   },
   "dependencies": {
     "@fontsource/lexend-deca": "^5.3.1",
@@ -30,6 +35,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "concurrently": "^9.2.5",
     "oxlint": "^1.94.0",
     "playwright": "latest",
     "react-docgen": "^8.0.2",
