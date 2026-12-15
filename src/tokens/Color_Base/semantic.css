@@ -1,10 +1,4 @@
-:root {
-  --color-primary: var(--primary-600);
-  --color-danger: var(--error-600);
-  --color-bg: var(--base-Black);
-  --color-text: var(--eerie-black-600);
-}
-[data-theme='dark'] {
-  --color-bg: var(--eerie-black-600);
-  --color-text: var(--base-Black);
-}
+/* Token ngu nghia theo tung theme. Moi theme mot file trong src/tokens/themes. */
+@import '../themes/light.css';
+@import '../themes/dark.css';
+@import '../themes/purple.css';

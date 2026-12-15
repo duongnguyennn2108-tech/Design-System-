@@ -1,0 +1,5 @@
+/* Theme: Thuong hieu Purple (vi du theme brand). Chi ghi de nhung token khac voi Light. */
+[data-theme='purple'] {
+  --color-primary: var(--purple-600);
+  --color-primary-hover: var(--purple-700);
+}
