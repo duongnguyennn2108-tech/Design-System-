@@ -4,7 +4,7 @@ import { Icon } from '../../Icons/Icon';
 import { Button } from './Button';
 
 const meta = {
-  title: 'Thành phần/Button',
+  title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
   args: {
@@ -65,7 +65,7 @@ export const SecondaryDisabled: Story = {
 };
 
 export const WithIcon: Story = {
-  name: 'Có icon',
+  name: 'With Icon',
   args: {
     children: (
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -78,12 +78,12 @@ export const WithIcon: Story = {
 };
 
 export const LongLabel: Story = {
-  name: 'Nhãn dài',
+  name: 'Long Label',
   args: { children: 'Lưu thay đổi và tiếp tục sang bước tiếp theo' },
 };
 
 export const AllVariants: Story = {
-  name: 'Tất cả biến thể',
+  name: 'All Variants',
   render: (args) => (
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
       <Button {...args} variant="primary">Primary</Button>

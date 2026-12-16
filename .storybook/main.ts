@@ -1,6 +1,8 @@
 import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 
+import { products } from './products.ts';
+
 export default defineMain({
   "stories": [
     "../src/**/*.mdx",
@@ -17,5 +19,7 @@ export default defineMain({
     },
     "@storybook/addon-themes"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  refs: products,
+  staticDirs: ["../public"],
 });
