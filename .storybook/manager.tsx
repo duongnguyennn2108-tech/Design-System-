@@ -25,6 +25,8 @@ addons.setConfig({
     appBg: '#F2F2F2', // nen sidebar mau xam (--light-gray-400)
   }),
   sidebar: {
+    // Mac dinh thu gon cac nhom goc
+    collapsedRoots: ['guideline', 'foundations', 'components'],
     // Icon o dau cac nhom goc (Guideline, Foundations, Components)
     renderLabel: (item: { type: string; name: string }) => {
       const Icon = item.type === 'root' ? ROOT_ICONS[item.name] : undefined;
@@ -43,6 +45,9 @@ addons.setConfig({
 const hideChildIcons = document.createElement('style');
 hideChildIcons.textContent = `
   /* Tieu de nhom goc: chu in hoa, cung mau chu voi cac muc con */
+  [data-sticky-item-id="guideline"], [data-sticky-item-id="guideline"] *,
+  [data-sticky-item-id="foundations"], [data-sticky-item-id="foundations"] *,
+  [data-sticky-item-id="components"], [data-sticky-item-id="components"] *,
   .sidebar-subheading, .sidebar-subheading * { color: #2E3338 !important; text-transform: uppercase; }
   .sidebar-item .static-only { display: none !important; }
   .sidebar-item .hover-only { display: inline-flex !important; }
