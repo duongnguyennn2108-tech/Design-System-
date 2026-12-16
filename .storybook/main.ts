@@ -1,7 +1,7 @@
 import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 
-import { products } from './products';
+import { products } from './products.ts';
 
 export default defineMain({
   "stories": [

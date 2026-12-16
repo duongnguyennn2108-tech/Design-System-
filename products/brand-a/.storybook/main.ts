@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 
@@ -12,5 +13,9 @@ export default defineMain({
     '@storybook/addon-a11y',
   ],
   staticDirs: ['../public'],
-  framework: '@storybook/react-vite',
+  // Dung vite.config.ts o goc repo (plugin React)
+  framework: {
+    name: '@storybook/react-vite',
+    options: { builder: { viteConfigPath: fileURLToPath(new URL('../../../vite.config.ts', import.meta.url)) } },
+  },
 });

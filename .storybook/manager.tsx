@@ -3,10 +3,10 @@ import '@fontsource/lexend-deca/500.css';
 import '@fontsource/lexend-deca/600.css';
 import '@fontsource/lexend-deca/700.css';
 import React, { useEffect, useState } from 'react';
-import { addons, types, type API } from 'storybook/manager-api';
+import { addons, types, useStorybookState, type API } from 'storybook/manager-api';
 import { Select } from 'storybook/internal/components';
 import { create } from 'storybook/theming';
-import { products } from './products';
+import { products } from './products.ts';
 
 addons.setConfig({
   theme: create({
@@ -63,10 +63,22 @@ function ProductSwitcher({ api }: { api: API }) {
     applyFilter(api, selected);
   }, [api, selected]);
 
+  // Mo story qua link truc tiep: dropdown tu doi theo Storybook cua trang dang xem
+  const { storyId = '', refId } = useStorybookState() as { storyId?: string; refId?: string };
+  useEffect(() => {
+    if (!storyId) return;
+    const current = refId && options.some((o) => o.value === refId) ? refId : 'core';
+    if (current !== selected) {
+      localStorage.setItem(STORAGE_KEY, current);
+      setSelected(current);
+    }
+  }, [storyId, refId]);
+
   return (
     <Select
       ariaLabel="Storybook"
       padding="small"
+      key={selected}
       defaultOptions={selected}
       options={options}
       onSelect={(value) => {
