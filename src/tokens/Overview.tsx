@@ -9,11 +9,11 @@ const items = [
     title: 'Màu sắc',
     slug: 'colors',
     text: 'Toàn bộ token màu của theme đang chọn, kèm giá trị.',
-    href: './?path=/docs/nền-tảng-màu-sắc-tất-cả-màu--docs',
+    href: './?path=/docs/foundations-colors-all-colors--docs',
     icon: <>{dot(blue)}{dot('#84b1ff')}{dot(light)}</>,
   },
   { title: 'Icon theo theme', slug: 'icon-theming', text: 'Một icon thay đổi hình dạng thế nào giữa các theme.', icon: <>&#9825; &#9825; &#9829;</> },
-  { title: 'Biểu tượng', slug: 'icons', href: './?path=/docs/nền-tảng-biểu-tượng--docs', text: 'Toàn bộ thư viện icon, tìm kiếm được, kèm cách import.', icon: <>&#9733; + &#10003;</> },
+  { title: 'Biểu tượng', slug: 'icons', href: './?path=/docs/foundations-icons--docs', text: 'Toàn bộ thư viện icon, tìm kiếm được, kèm cách import.', icon: <>&#9733; + &#10003;</> },
   { title: 'Hình minh hoạ', slug: 'illustrations', text: 'Hình tĩnh và động cho trạng thái trống và màn hướng dẫn.', icon: <>&#9650;&#9650;</> },
   { title: 'Cơ bản về token và theme', slug: 'tokens-and-theming-basics', text: 'Cách token nền tảng, ngữ nghĩa và component truyền tải một theme.', icon: <span>{bar(32)}{bar(22)}</span> },
 ];

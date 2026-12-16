@@ -5,7 +5,7 @@ import { Icon, icons } from './Icon';
 const iconNames = Object.keys(icons);
 
 const meta = {
-  title: 'Thành phần/Icon',
+  title: 'Components/Icon',
   component: Icon,
   tags: ['autodocs'],
   args: { name: iconNames[0] ?? 'check', size: 24 },
@@ -35,7 +35,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  name: 'Mặc định',
+  name: 'Default',
   play: async ({ canvasElement }) => {
     const svg = canvasElement.querySelector('svg');
     await expect(svg).not.toBeNull();
@@ -43,12 +43,12 @@ export const Default: Story = {
   },
 };
 
-export const Small: Story = { name: 'Nhỏ', args: { size: 16 } };
+export const Small: Story = { name: 'Small', args: { size: 16 } };
 
-export const Large: Story = { name: 'Lớn', args: { size: 48 } };
+export const Large: Story = { name: 'Large', args: { size: 48 } };
 
 export const Sizes: Story = {
-  name: 'Các kích thước',
+  name: 'Sizes',
   render: ({ name }) => (
     <div style={{ display: 'flex', alignItems: 'end', gap: 16 }}>
       {[16, 20, 24, 32, 48].map((s) => (
@@ -63,7 +63,7 @@ export const Sizes: Story = {
 };
 
 export const AllIcons: Story = {
-  name: 'Tất cả icon',
+  name: 'All Icons',
   render: ({ size }) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 12 }}>
       {iconNames.map((n) => (
@@ -81,7 +81,7 @@ export const AllIcons: Story = {
 };
 
 export const UnknownName: Story = {
-  name: 'Tên không tồn tại',
+  name: 'Unknown Name',
   args: { name: 'khong-co-icon-nay' },
   argTypes: { name: { control: 'text' } },
   play: async ({ canvasElement }) => {

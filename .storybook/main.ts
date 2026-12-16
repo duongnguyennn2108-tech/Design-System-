@@ -21,4 +21,5 @@ export default defineMain({
   ],
   "framework": "@storybook/react-vite",
   refs: products,
+  staticDirs: ["../public"],
 });

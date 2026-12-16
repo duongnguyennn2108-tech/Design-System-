@@ -3,7 +3,7 @@ import { Button } from '../../../src/components/Button/Button';
 
 // Button dung chung, hien thi voi token cua Brand B
 const meta = {
-  title: 'Thành phần/Button',
+  title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
   args: { children: 'Lưu' },

@@ -1,0 +1,9 @@
+/*
+ * Font Roobert (font thuong mai cua Displaay, can giay phep).
+ * Bo file .woff2 vao thu muc public/fonts/ voi dung ten ben duoi.
+ * Neu chua co file, trinh duyet se tam dung Lexend Deca.
+ */
+@font-face { font-family: 'Roobert'; src: url('./Roobert-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Roobert'; src: url('./Roobert-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Roobert'; src: url('./Roobert-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Roobert'; src: url('./Roobert-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
