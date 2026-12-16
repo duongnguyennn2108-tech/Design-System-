@@ -6,7 +6,14 @@ import React, { useEffect, useState } from 'react';
 import { addons, types, useStorybookState, type API } from 'storybook/manager-api';
 import { Select } from 'storybook/internal/components';
 import { create } from 'storybook/theming';
+import { BookIcon, ComponentIcon, PaintBrushIcon } from '@storybook/icons';
 import { products } from './products.ts';
+
+const ROOT_ICONS: Record<string, typeof BookIcon> = {
+  Guideline: BookIcon,
+  Foundations: PaintBrushIcon,
+  Components: ComponentIcon,
+};
 
 addons.setConfig({
   theme: create({
@@ -17,7 +24,31 @@ addons.setConfig({
     colorSecondary: '#0768CF',
     appBg: '#F2F2F2', // nen sidebar mau xam (--light-gray-400)
   }),
+  sidebar: {
+    // Icon o dau cac nhom goc (Guideline, Foundations, Components)
+    renderLabel: (item: { type: string; name: string }) => {
+      const Icon = item.type === 'root' ? ROOT_ICONS[item.name] : undefined;
+      if (!Icon) return undefined;
+      return (
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <Icon size={14} />
+          {item.name}
+        </span>
+      );
+    },
+  },
 });
+
+// Bo icon o cac node con: nhom con chi con mui ten mo/dong, trang va story khong co icon
+const hideChildIcons = document.createElement('style');
+hideChildIcons.textContent = `
+  .sidebar-item .static-only { display: none !important; }
+  .sidebar-item .hover-only { display: inline-flex !important; }
+  .sidebar-item[data-nodetype="document"] svg[viewBox="0 0 14 14"],
+  .sidebar-item[data-nodetype="story"] svg[viewBox="0 0 14 14"],
+  .sidebar-item[data-nodetype="test"] svg[viewBox="0 0 14 14"] { display: none !important; }
+`;
+document.head.appendChild(hideChildIcons);
 
 // Dropdown chon Storybook tren thanh cong cu: chi hien sidebar cua Storybook dang chon.
 const ADDON_ID = 'design-system/product-switcher';
