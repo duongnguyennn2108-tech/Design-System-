@@ -23,7 +23,7 @@ addons.setConfig({
 const ADDON_ID = 'design-system/product-switcher';
 const STORAGE_KEY = 'ds-selected-product';
 const options = [
-  { value: 'core', title: 'Design System chung' },
+  { value: 'core', title: 'His - PhenikaaX' },
   ...Object.entries(products).map(([value, { title }]) => ({ value, title })),
 ];
 
@@ -43,7 +43,7 @@ const applyFilter = (api: API, selected: string) => {
   }
   style.textContent =
     selected === 'core'
-      ? '[data-testid="sidebar-scroll-area"] > div[data-title] { display: none; }'
+      ? '[data-testid="sidebar-scroll-area"] > div[data-title], [data-testid="sidebar-scroll-area"] > div:has(> button[data-action="collapse-ref"]) { display: none; }'
       : `[data-testid="sidebar-scroll-area"] > div:not([data-title="${title}"]) { display: none; }`;
 };
 
