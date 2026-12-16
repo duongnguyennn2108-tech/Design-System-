@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/react-vite/node';
 import remarkGfm from 'remark-gfm';
 
-// Storybook rieng cua Sakuga. Chay: npm run storybook:sakuga (cong 6007)
+// Storybook rieng cua Sakuga VFX. Chay: npm run storybook:sakuga-vfx (cong 6007)
 export default defineMain({
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: [

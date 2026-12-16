@@ -10,10 +10,10 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "storybook:sakuga": "storybook dev -p 6007 -c products/sakuga/.storybook",
+    "storybook:sakuga-vfx": "storybook dev -p 6007 -c products/sakuga-vfx/.storybook",
     "storybook:brand-b": "storybook dev -p 6008 -c products/brand-b/.storybook",
-    "storybook:all": "concurrently -n sakuga,brand-b,core \"npm:storybook:sakuga\" \"npm:storybook:brand-b\" \"npm:storybook:core-after-brands\"",
-    "build-storybook:sakuga": "storybook build -c products/sakuga/.storybook -o storybook-static/sakuga",
+    "storybook:all": "concurrently -n sakuga-vfx,brand-b,core \"npm:storybook:sakuga-vfx\" \"npm:storybook:brand-b\" \"npm:storybook:core-after-brands\"",
+    "build-storybook:sakuga-vfx": "storybook build -c products/sakuga-vfx/.storybook -o storybook-static/sakuga-vfx",
     "build-storybook:brand-b": "storybook build -c products/brand-b/.storybook -o storybook-static/brand-b",
     "storybook:core-after-brands": "wait-on -t 180000 http-get://localhost:6007/index.json http-get://localhost:6008/index.json && npm run storybook"
   },
