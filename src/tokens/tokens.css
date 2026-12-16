@@ -7,13 +7,14 @@ body {
 }
 
 body,
-.sbdocs,
-.sbdocs * {
-  font-family: 'Roobert', 'Lexend Deca', sans-serif !important;
+body * {
+  font-family: 'Roboto', sans-serif !important;
 }
 
-code,
-code * {
+body code,
+body code *,
+body pre,
+body pre * {
   font-family: ui-monospace, Consolas, monospace !important;
 }
 

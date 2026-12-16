@@ -1,7 +1,7 @@
-import '@fontsource/lexend-deca/400.css';
-import '@fontsource/lexend-deca/500.css';
-import '@fontsource/lexend-deca/600.css';
-import '@fontsource/lexend-deca/700.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/600.css';
+import '@fontsource/roboto/700.css';
 import React, { useEffect, useState } from 'react';
 import { addons, types, useStorybookState, type API } from 'storybook/manager-api';
 import { Select } from 'storybook/internal/components';
@@ -19,7 +19,7 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'Design System của tôi',
-    fontBase: '"Roobert", "Lexend Deca", sans-serif',
+    fontBase: '"Roboto", sans-serif',
     colorPrimary: '#0768CF',
     colorSecondary: '#0768CF',
     appBg: '#F2F2F2', // nen sidebar mau xam (--light-gray-400)
@@ -42,6 +42,8 @@ addons.setConfig({
 // Bo icon o cac node con: nhom con chi con mui ten mo/dong, trang va story khong co icon
 const hideChildIcons = document.createElement('style');
 hideChildIcons.textContent = `
+  /* Tieu de nhom goc: chu in hoa, cung mau chu voi cac muc con */
+  .sidebar-subheading, .sidebar-subheading * { color: #2E3338 !important; text-transform: uppercase; }
   .sidebar-item .static-only { display: none !important; }
   .sidebar-item .hover-only { display: inline-flex !important; }
   .sidebar-item[data-nodetype="document"] svg[viewBox="0 0 14 14"],
