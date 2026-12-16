@@ -1,7 +1,7 @@
-import '@fontsource/lexend-deca/400.css';
-import '@fontsource/lexend-deca/500.css';
-import '@fontsource/lexend-deca/600.css';
-import '@fontsource/lexend-deca/700.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/600.css';
+import '@fontsource/roboto/700.css';
 import React, { useEffect, useState } from 'react';
 import { addons, types, useStorybookState, type API } from 'storybook/manager-api';
 import { Select } from 'storybook/internal/components';
@@ -19,7 +19,7 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'Design System của tôi',
-    fontBase: '"Roobert", "Lexend Deca", sans-serif',
+    fontBase: '"Roboto", sans-serif',
     colorPrimary: '#0768CF',
     colorSecondary: '#0768CF',
     appBg: '#F2F2F2', // nen sidebar mau xam (--light-gray-400)
