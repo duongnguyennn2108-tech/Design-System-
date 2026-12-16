@@ -1,15 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaDropzone } from '../react';
 
-// <sakuga-dropzone></sakuga-dropzone> duoc dinh nghia trong public/dropzone.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaDropzone } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaDropzone\n      onChange={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Crater Dropzone',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-dropzone></sakuga-dropzone>",
-    events: ["change"],
+  component: SakugaDropzone,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-dropzone>` (file `public/dropzone.js`, nạp bằng thẻ script thường). Method qua ref: `reset()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    onChange: fn()
+  },
+} satisfies Meta<typeof SakugaDropzone>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

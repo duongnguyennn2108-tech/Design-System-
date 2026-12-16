@@ -1,15 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaCopy } from '../react';
 
-// <sakuga-copy> duoc dinh nghia trong public/copy.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaCopy } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaCopy value=\"npm i sakuga-vfx\"\n      onCopy={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Copy',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-copy value=\"npm i sakuga-vfx\"></sakuga-copy>",
-    events: ["copy"],
+  component: SakugaCopy,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-copy>` (file `public/copy.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    value: "npm i sakuga-vfx",
+    onCopy: fn()
+  },
+} satisfies Meta<typeof SakugaCopy>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

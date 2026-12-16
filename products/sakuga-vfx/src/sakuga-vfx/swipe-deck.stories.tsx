@@ -1,15 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaSwipeDeck } from '../react';
 
-// <sakuga-swipe-deck></sakuga-swipe-deck> duoc dinh nghia trong public/swipe-deck.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaSwipeDeck } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaSwipeDeck\n      onSwipe={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Swipe Deck',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-swipe-deck></sakuga-swipe-deck>",
-    events: ["swipe"],
+  component: SakugaSwipeDeck,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-swipe-deck>` (file `public/swipe-deck.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    onSwipe: fn()
+  },
+} satisfies Meta<typeof SakugaSwipeDeck>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

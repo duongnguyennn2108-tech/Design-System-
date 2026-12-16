@@ -1,15 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaAgentStatus } from '../react';
 
-// <sakuga-agent-status></sakuga-agent-status> duoc dinh nghia trong public/agent-status.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaAgentStatus } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaAgentStatus\n      onStateChange={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Agent Status',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-agent-status></sakuga-agent-status>",
-    events: ["statechange"],
+  component: SakugaAgentStatus,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-agent-status>` (file `public/agent-status.js`, nạp bằng thẻ script thường). Method qua ref: `runTurn()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    onStateChange: fn()
+  },
+} satisfies Meta<typeof SakugaAgentStatus>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

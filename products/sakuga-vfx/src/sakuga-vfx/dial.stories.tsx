@@ -1,15 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaDial } from '../react';
 
-// <sakuga-dial> duoc dinh nghia trong public/dial.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaDial } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaDial value={0.4}\n      onChange={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Dial',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-dial value=\"0.4\"></sakuga-dial>",
-    events: ["change"],
+  component: SakugaDial,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-dial>` (file `public/dial.js`, nạp bằng thẻ script thường). Method qua ref: `simulateOverdrive()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    value: 0.4,
+    onChange: fn()
+  },
+} satisfies Meta<typeof SakugaDial>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,15 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaTabs } from '../react';
 
-// <sakuga-tabs> duoc dinh nghia trong public/tabs.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaTabs } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaTabs label=\"Mục\"\n      onChange={(e) => console.log(e.detail)}\n    >\n      <option value=\"home\">Trang chủ</option>\n      <option value=\"profile\">Hồ sơ</option>\n    </SakugaTabs>\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Tabs',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-tabs label=\"Mục\"><option value=\"home\">Trang chủ</option><option value=\"profile\">Hồ sơ</option><option value=\"settings\">Cài đặt</option></sakuga-tabs>",
-    events: ["change"],
+  component: SakugaTabs,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-tabs>` (file `public/tabs.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    label: "Mục",
+    onChange: fn()
+  },
+  render: (args) => <SakugaTabs {...args}><option value="home">Trang chủ</option><option value="profile">Hồ sơ</option></SakugaTabs>,
+} satisfies Meta<typeof SakugaTabs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

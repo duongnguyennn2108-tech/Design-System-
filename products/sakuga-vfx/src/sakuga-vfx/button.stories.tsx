@@ -1,15 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaButton } from '../react';
 
-// <sakuga-button> duoc dinh nghia trong public/button.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaButton } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaButton\n      onClick={(e) => console.log(e.detail)}\n    >\n      Xác nhận\n    </SakugaButton>\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Button',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-button data-demo=\"primary\">Xác nhận</sakuga-button> <sakuga-button variant=\"secondary\">Huỷ</sakuga-button>",
-    events: ["click"],
+  component: SakugaButton,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-button>` (file `public/button.js`, nạp bằng thẻ script thường). Method qua ref: `done()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    onClick: fn(),
+    children: "Xác nhận"
+  },
+} satisfies Meta<typeof SakugaButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

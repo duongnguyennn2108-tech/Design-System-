@@ -1,15 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaSortable } from '../react';
 
-// <sakuga-sortable></sakuga-sortable> duoc dinh nghia trong public/sortable.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaSortable } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaSortable\n      onReorder={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Sortable',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-sortable></sakuga-sortable>",
-    events: ["reorder"],
+  component: SakugaSortable,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-sortable>` (file `public/sortable.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    onReorder: fn()
+  },
+} satisfies Meta<typeof SakugaSortable>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

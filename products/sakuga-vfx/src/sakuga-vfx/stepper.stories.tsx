@@ -1,15 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaStepper } from '../react';
 
-// <sakuga-stepper> duoc dinh nghia trong public/stepper.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaStepper } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaStepper value={4} min={0} max={99}\n      onChange={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Stepper',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-stepper value=\"4\" min=\"0\" max=\"99\"></sakuga-stepper>",
-    events: ["change"],
+  component: SakugaStepper,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-stepper>` (file `public/stepper.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    value: 4,
+    min: 0,
+    max: 99,
+    onChange: fn()
+  },
+} satisfies Meta<typeof SakugaStepper>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

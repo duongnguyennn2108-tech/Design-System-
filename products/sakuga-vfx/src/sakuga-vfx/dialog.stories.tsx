@@ -1,15 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaDialog } from '../react';
 
-// <sakuga-dialog> duoc dinh nghia trong public/dialog.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaDialog } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaDialog heading=\"Triển khai bản phát hành?\"\n      onOpen={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Dialog',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-dialog heading=\"Triển khai bản phát hành?\"></sakuga-dialog>",
-    events: ["open", "close"],
+  component: SakugaDialog,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-dialog>` (file `public/dialog.js`, nạp bằng thẻ script thường). Method qua ref: `open(), close()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    heading: "Triển khai bản phát hành?",
+    onOpen: fn(),
+    onClose: fn()
+  },
+} satisfies Meta<typeof SakugaDialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

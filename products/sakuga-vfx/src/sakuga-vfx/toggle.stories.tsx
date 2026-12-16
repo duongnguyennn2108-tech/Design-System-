@@ -1,15 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaToggle } from '../react';
 
-// <sakuga-toggle> duoc dinh nghia trong public/toggle.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaToggle } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaToggle label=\"Thông báo\"\n      onChange={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Toggle',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-toggle label=\"Thông báo\"></sakuga-toggle>",
-    events: ["change"],
+  component: SakugaToggle,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-toggle>` (file `public/toggle.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    label: "Thông báo",
+    onChange: fn()
+  },
+} satisfies Meta<typeof SakugaToggle>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

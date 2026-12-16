@@ -1,15 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaAccordion } from '../react';
 
-// <sakuga-accordion> duoc dinh nghia trong public/accordion.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaAccordion } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaAccordion heading=\"Tool trace · 3 bước\"\n      onToggle={(e) => console.log(e.detail)}\n    />\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Accordion',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-accordion heading=\"Tool trace · 3 bước\"></sakuga-accordion>",
-    events: ["toggle"],
+  component: SakugaAccordion,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-accordion>` (file `public/accordion.js`, nạp bằng thẻ script thường). Method qua ref: `open(), close()`. Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    heading: "Tool trace · 3 bước",
+    onToggle: fn()
+  },
+} satisfies Meta<typeof SakugaAccordion>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

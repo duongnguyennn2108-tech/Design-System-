@@ -1,15 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SakugaDemo } from './SakugaDemo';
+import { fn } from 'storybook/test';
+import { SakugaRadio } from '../react';
 
-// <sakuga-radio> duoc dinh nghia trong public/radio.js (nap bang the script thuong trong preview-head.html).
+// Code dung trong ung dung (hien o tab Docs > Show code)
+const usage = "import { SakugaRadio } from 'products/sakuga-vfx/src/react';\n\nexport function Example() {\n  return (\n    <SakugaRadio label=\"Gói\"\n      onChange={(e) => console.log(e.detail)}\n    >\n      <option value=\"a\">Gói A</option>\n      <option value=\"b\">Gói B</option>\n    </SakugaRadio>\n  );\n}";
+
 const meta = {
   title: 'Sakuga VFX/Radio',
-  component: SakugaDemo,
-  args: {
-    html: "<sakuga-radio label=\"Gói\"><option value=\"a\" selected>Gói A</option><option value=\"b\">Gói B</option></sakuga-radio>",
-    events: ["change"],
+  component: SakugaRadio,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: { component: "React component bọc thẻ `<sakuga-radio>` (file `public/radio.js`, nạp bằng thẻ script thường). Sự kiện có ở tab Actions." },
+      source: { code: usage, language: 'tsx' },
+    },
   },
-} satisfies Meta<typeof SakugaDemo>;
+  args: {
+    label: "Gói",
+    onChange: fn()
+  },
+  render: (args) => <SakugaRadio {...args}><option value="a">Gói A</option><option value="b">Gói B</option></SakugaRadio>,
+} satisfies Meta<typeof SakugaRadio>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
