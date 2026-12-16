@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaSelect } from '../react';
 
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Select: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-select" html={"<sakuga-select placeholder=\"Chọn model\"><option value=\"flash\">Flash</option><option value=\"pro\">Pro</option><option value=\"ultra\">Ultra</option></sakuga-select>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-select placeholder=\"Chọn model\"><option value=\"flash\">Flash</option><option value=\"pro\">Pro</option><option value=\"ultra\">Ultra</option></sakuga-select>", language: 'html' } } },
+};

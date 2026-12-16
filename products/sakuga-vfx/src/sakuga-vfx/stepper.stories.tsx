@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaStepper } from '../react';
 
@@ -27,3 +28,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Stepper: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-stepper" html={"<sakuga-stepper value=\"4\" min=\"0\" max=\"99\"></sakuga-stepper>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-stepper value=\"4\" min=\"0\" max=\"99\"></sakuga-stepper>", language: 'html' } } },
+};

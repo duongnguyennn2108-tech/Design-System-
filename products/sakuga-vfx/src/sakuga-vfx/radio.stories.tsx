@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaRadio } from '../react';
 
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Radio: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-radio" html={"<sakuga-radio label=\"Gói\"><option value=\"a\" selected>Gói A</option><option value=\"b\">Gói B</option></sakuga-radio>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-radio label=\"Gói\"><option value=\"a\" selected>Gói A</option><option value=\"b\">Gói B</option></sakuga-radio>", language: 'html' } } },
+};

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaDialog } from '../react';
 
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Dialog: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-dialog" html={"<sakuga-dialog heading=\"Triển khai bản phát hành?\"></sakuga-dialog>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-dialog heading=\"Triển khai bản phát hành?\"></sakuga-dialog>", language: 'html' } } },
+};

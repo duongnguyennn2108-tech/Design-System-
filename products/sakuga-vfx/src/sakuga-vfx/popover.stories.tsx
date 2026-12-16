@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaPopover } from '../react';
 
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Popover: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-popover" html={"<sakuga-popover label=\"Thao tác\"></sakuga-popover>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-popover label=\"Thao tác\"></sakuga-popover>", language: 'html' } } },
+};

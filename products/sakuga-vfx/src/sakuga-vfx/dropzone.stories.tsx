@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaDropzone } from '../react';
 
@@ -24,3 +25,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Dropzone: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-dropzone" html={"<sakuga-dropzone></sakuga-dropzone>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-dropzone></sakuga-dropzone>", language: 'html' } } },
+};

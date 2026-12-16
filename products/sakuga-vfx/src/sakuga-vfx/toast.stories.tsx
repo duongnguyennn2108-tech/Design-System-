@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { useRef, type ComponentProps } from 'react';
 import { SakugaButton, type SakugaElement } from '../react';
 import { SakugaToast } from '../react';
@@ -36,3 +37,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Toast: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-toast" html={"<sakuga-button variant=\"secondary\" data-demo=\"save\">Lưu</sakuga-button> <sakuga-toast></sakuga-toast>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-button variant=\"secondary\" data-demo=\"save\">Lưu</sakuga-button> <sakuga-toast></sakuga-toast>", language: 'html' } } },
+};

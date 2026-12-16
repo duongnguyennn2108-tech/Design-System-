@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaAccordion } from '../react';
 
@@ -25,3 +26,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Accordion: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-accordion" html={"<sakuga-accordion heading=\"Tool trace · 3 bước\"></sakuga-accordion>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-accordion heading=\"Tool trace · 3 bước\"></sakuga-accordion>", language: 'html' } } },
+};

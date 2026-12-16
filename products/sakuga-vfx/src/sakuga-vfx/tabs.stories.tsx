@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaTabs } from '../react';
 
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Tabs: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-tabs" html={"<sakuga-tabs label=\"Mục\"><option value=\"home\">Trang chủ</option><option value=\"profile\">Hồ sơ</option><option value=\"settings\">Cài đặt</option></sakuga-tabs>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-tabs label=\"Mục\"><option value=\"home\">Trang chủ</option><option value=\"profile\">Hồ sơ</option><option value=\"settings\">Cài đặt</option></sakuga-tabs>", language: 'html' } } },
+};

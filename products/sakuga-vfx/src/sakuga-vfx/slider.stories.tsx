@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SakugaPlayground } from './SakugaPlayground';
 import { fn } from 'storybook/test';
 import { SakugaSlider } from '../react';
 
@@ -27,3 +28,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Slider: Story = {};
+
+// Xem va sua HTML, CSS, bien mau ngay trong Storybook
+export const Customize: Story = {
+  name: 'Tùy chỉnh HTML/CSS',
+  render: () => <SakugaPlayground tag="sakuga-slider" html={"<sakuga-slider value=\"30\" label=\"Âm lượng\"></sakuga-slider>"} />,
+  parameters: { controls: { disable: true }, actions: { disable: true }, docs: { source: { code: "<sakuga-slider value=\"30\" label=\"Âm lượng\"></sakuga-slider>", language: 'html' } } },
+};
