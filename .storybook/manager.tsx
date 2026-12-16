@@ -42,6 +42,8 @@ addons.setConfig({
 // Bo icon o cac node con: nhom con chi con mui ten mo/dong, trang va story khong co icon
 const hideChildIcons = document.createElement('style');
 hideChildIcons.textContent = `
+  /* Tieu de nhom goc: chu in hoa, cung mau chu voi cac muc con */
+  .sidebar-subheading, .sidebar-subheading * { color: #2E3338 !important; text-transform: uppercase; }
   .sidebar-item .static-only { display: none !important; }
   .sidebar-item .hover-only { display: inline-flex !important; }
   .sidebar-item[data-nodetype="document"] svg[viewBox="0 0 14 14"],
