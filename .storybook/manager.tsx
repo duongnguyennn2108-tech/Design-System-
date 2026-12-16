@@ -12,10 +12,10 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'Design System của tôi',
-    fontBase: '"Lexend Deca", sans-serif',
+    fontBase: '"Roobert", "Lexend Deca", sans-serif',
     colorPrimary: '#0768CF',
     colorSecondary: '#0768CF',
-    appBg: '#F2F9FF',
+    appBg: '#F2F2F2', // nen sidebar mau xam (--light-gray-400)
   }),
 });
 
