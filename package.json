@@ -11,10 +11,10 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "storybook:sakuga-vfx": "storybook dev -p 6007 -c products/sakuga-vfx/.storybook",
-    "storybook:brand-b": "storybook dev -p 6008 -c products/brand-b/.storybook",
-    "storybook:all": "concurrently -n sakuga-vfx,brand-b,core \"npm:storybook:sakuga-vfx\" \"npm:storybook:brand-b\" \"npm:storybook:core-after-brands\"",
+    "storybook:human-interface-guideline": "storybook dev -p 6008 -c products/human-interface-guideline/.storybook",
+    "storybook:all": "concurrently -n sakuga-vfx,human-interface-guideline,core \"npm:storybook:sakuga-vfx\" \"npm:storybook:human-interface-guideline\" \"npm:storybook:core-after-brands\"",
     "build-storybook:sakuga-vfx": "storybook build -c products/sakuga-vfx/.storybook -o storybook-static/sakuga-vfx",
-    "build-storybook:brand-b": "storybook build -c products/brand-b/.storybook -o storybook-static/brand-b",
+    "build-storybook:human-interface-guideline": "storybook build -c products/human-interface-guideline/.storybook -o storybook-static/human-interface-guideline",
     "storybook:core-after-brands": "wait-on -t 180000 http-get://localhost:6007/index.json http-get://localhost:6008/index.json && npm run storybook"
   },
   "dependencies": {

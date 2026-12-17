@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../../src/components/Button/Button';
 
-// Button dung chung, hien thi voi token cua Brand B
+// Button dung chung, hien thi voi token cua Human Interface Guideline
 const meta = {
   title: 'Components/Button',
   component: Button,
