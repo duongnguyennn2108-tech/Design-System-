@@ -128,7 +128,7 @@ export function TabBar({ tabs, selected = 0, glass }: TabBarProps) {
   const [s, setS] = useState(selected);
   if (glass)
     return (
-      <div className="hig hig-glass-stage" style={{ width: 390, height: 300, padding: 0, alignContent: 'end', justifyItems: 'stretch' }}>
+      <div className="hig hig-glass-backdrop" style={{ width: 390, height: 300, padding: 0, alignContent: 'end', justifyItems: 'stretch' }}>
         <div style={{ position: 'absolute', top: 24, left: 24, fontSize: 28, fontWeight: 700, color: '#fff' }}>{tabs[s].label}</div>
         <div className="hig-tabbar hig-tabbar--glass hig-glass" role="tablist">
           {tabs.map((t, i) => (

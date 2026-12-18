@@ -1,13 +1,14 @@
 import React, { useId, useRef, useState, type ReactNode } from 'react';
 import { MenuList, useDismiss, useToggle, type MenuItem } from './Menu';
 import './hig.css';
+import './glass.css';
 
 const tintOf = (role: 'normal' | 'destructive' | 'cancel') => (role === 'destructive' ? 'var(--hig-red)' : 'var(--hig-blue)');
 
 // ---------------- Buttons ----------------
 export type ButtonProps = {
   children: ReactNode;
-  /** Kieu nut: filled (hanh dong chinh), tinted, gray, plain; glass va glassProminent la Liquid Glass (iOS 26/27) */
+  /** Kieu nut: filled (hanh dong chinh), tinted, gray, plain; glass / glassProminent la nut Liquid Glass (iOS 26+) */
   variant?: 'filled' | 'tinted' | 'gray' | 'plain' | 'glass' | 'glassProminent';
   /** Vai tro: destructive to mau do, cancel dung cho nut huy */
   role?: 'normal' | 'destructive' | 'cancel';
@@ -20,7 +21,7 @@ export function Button({ children, variant = 'filled', role = 'normal', size = '
   return (
     <button
       type="button"
-      className={`hig hig-btn hig-btn--${variant} hig-btn--${size}${variant.startsWith('glass') ? ` hig-glass hig-glass--interactive${variant === 'glassProminent' ? ' hig-glass--prominent' : ''}` : ''}`}
+      className={`hig hig-btn hig-btn--${variant} hig-btn--${size}`}
       style={{ ['--tint' as string]: tintOf(role), fontWeight: role === 'cancel' ? 400 : undefined }}
       disabled={disabled}
       onClick={onClick}
@@ -89,7 +90,7 @@ export function Slider({ value = 50, min = 0, max = 100, step = 1, minIcon = 'ðŸ
   return (
     <div className="hig hig-slider">
       <span aria-hidden>{minIcon}</span>
-      <input type="range" aria-label={label} min={min} max={max} step={step} value={v} disabled={disabled} onChange={(e) => setV(Number(e.target.value))} />
+      <input type="range" aria-label={label} min={min} max={max} step={step} value={v} disabled={disabled} style={{ ['--pct' as string]: `${((v - min) / (max - min)) * 100}%` }} onChange={(e) => setV(Number(e.target.value))} />
       <span aria-hidden>{maxIcon}</span>
     </div>
   );

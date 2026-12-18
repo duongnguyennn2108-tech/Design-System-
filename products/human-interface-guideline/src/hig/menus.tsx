@@ -67,7 +67,7 @@ export type QuickAction = { label: string; icon: string; subtitle?: string };
 export type QuickActionsProps = { app?: string; icon?: string; actions: QuickAction[] };
 export function HomeScreenQuickActions({ app = 'Ghi chú', icon = '✎', actions }: QuickActionsProps) {
   return (
-    <div className="hig hig-glass-stage" style={{ width: 360, justifyItems: 'start' }}>
+    <div className="hig hig-glass-backdrop" style={{ width: 360, justifyItems: 'start' }}>
       <ul className="hig-menu hig-glass" role="menu" aria-label={`Tác vụ nhanh của ${app}`} style={{ position: 'static', width: 260 }}>
         {actions.map((a) => (
           <li key={a.label} role="none">
@@ -97,7 +97,7 @@ export function DockMenu({ items }: DockMenuProps) {
   const { open, setOpen, close } = useToggle(true);
   const ref = useDismiss(open, close);
   return (
-    <div className="hig hig-glass-stage" style={{ width: 420, height: 340, alignContent: 'end', justifyItems: 'center' }}>
+    <div className="hig hig-glass-backdrop" style={{ width: 420, height: 340, alignContent: 'end', justifyItems: 'center' }}>
       <div ref={ref} style={{ position: 'relative' }}>
         {open && <MenuList items={items} onClose={close} glass style={{ top: 'auto', bottom: 'calc(100% + 10px)', left: 40 }} />}
         <div className="hig-dock hig-glass">

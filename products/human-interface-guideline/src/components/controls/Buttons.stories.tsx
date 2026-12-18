@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../hig/controls';
 import { higDocs } from '../../hig/docs';
+import { GlassStage } from '../../hig/glass';
 
 const meta = {
   title: 'Components/Controls/Buttons',
@@ -17,6 +18,18 @@ export const Filled: Story = {};
 export const Tinted: Story = { args: { variant: 'tinted' } };
 export const Gray: Story = { args: { variant: 'gray' } };
 export const Plain: Story = { args: { variant: 'plain' } };
+export const Glass: Story = {
+  name: 'Glass (iOS 26+)',
+  args: { variant: 'glass' },
+  parameters: { glass: 'self' },
+  decorators: [(S) => <GlassStage><S /></GlassStage>],
+};
+export const GlassProminent: Story = {
+  name: 'Glass Prominent (iOS 26+)',
+  args: { variant: 'glassProminent' },
+  parameters: { glass: 'self' },
+  decorators: [(S) => <GlassStage><S /></GlassStage>],
+};
 export const Destructive: Story = { args: { role: 'destructive', children: 'Xoá' } };
 export const Disabled: Story = { args: { disabled: true } };
 export const AllStyles: Story = {

@@ -368,43 +368,13 @@
 /* ================= Liquid Glass (iOS 26/27) =================
    --hig-glass-tint: do dam cua kinh. iOS 27 cho nguoi dung keo tu Clear (trong) toi Tinted (mo, de doc hon).
    Doi bang nut "Glass" tren thanh cong cu cua Storybook nay. */
-:root { --hig-glass-tint: 0.42; }
-.hig-glass {
-  position: relative;
-  isolation: isolate;
-  background: rgba(255, 255, 255, var(--hig-glass-tint)) !important;
-  backdrop-filter: blur(12px) saturate(1.8) brightness(1.05);
-  -webkit-backdrop-filter: blur(12px) saturate(1.8) brightness(1.05);
-  border: 0 !important;
-  box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.35),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.6),
-    0 8px 24px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.08) !important;
-}
-/* vet sang (specular highlight) o canh tren */
-.hig-glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.12));
-}
-.hig-glass--dark { background: rgba(28, 28, 30, calc(var(--hig-glass-tint) + 0.1)) !important; color: #fff; }
+.hig-glass--dark { background: rgba(28, 28, 30, calc(var(--hig-glass-tint, 0.22) + 0.3)) !important; color: #fff; }
 .hig-glass--dark::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%); }
-.hig-glass--prominent { background: color-mix(in srgb, var(--tint, var(--hig-blue)) 82%, transparent) !important; color: #fff !important; }
+.hig-glass--prominent { background: color-mix(in srgb, var(--tint, var(--hig-blue)) 82%, transparent); color: #fff; }
 .hig-glass--interactive { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s; }
 .hig-glass--interactive:hover { transform: scale(1.04); }
 .hig-glass--interactive:active { transform: scale(0.96); }
-/* Tuy chon "Giam do trong suot" cua he thong: dung nen dac */
-@media (prefers-reduced-transparency: reduce) {
-  .hig-glass { background: rgb(242, 242, 247) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .hig-glass--dark { background: rgb(44, 44, 46) !important; }
-}
-.hig-glass-stage {
+.hig-glass-backdrop {
   position: relative; padding: 32px; border-radius: 24px; overflow: hidden; display: grid; gap: 24px; justify-items: start;
   background:
     radial-gradient(circle at 20% 20%, #ff9500 0 12%, transparent 30%),
@@ -412,7 +382,7 @@
     radial-gradient(circle at 40% 85%, #34c759 0 12%, transparent 32%),
     linear-gradient(135deg, #5ac8fa, #ff2d55);
 }
-.hig-glass-stage--photo { background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="20" height="20" fill="%23ff9500"/><rect x="20" y="20" width="20" height="20" fill="%235856d6"/><rect x="20" width="20" height="20" fill="%2334c759"/><rect y="20" width="20" height="20" fill="%23ff2d55"/></svg>'); }
+.hig-glass-backdrop--photo { background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="20" height="20" fill="%23ff9500"/><rect x="20" y="20" width="20" height="20" fill="%235856d6"/><rect x="20" width="20" height="20" fill="%2334c759"/><rect y="20" width="20" height="20" fill="%23ff2d55"/></svg>'); }
 /* Tab bar noi kieu iOS 26/27 */
 .hig-tabbar--glass { width: auto; margin: 0 16px 16px; border-radius: 999px; padding: 6px 8px; gap: 0; border-top: 0; }
 .hig-tabbar--glass button { padding: 4px 10px; border-radius: 999px; }
