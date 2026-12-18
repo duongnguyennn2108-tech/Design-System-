@@ -7,8 +7,8 @@ const tintOf = (role: 'normal' | 'destructive' | 'cancel') => (role === 'destruc
 // ---------------- Buttons ----------------
 export type ButtonProps = {
   children: ReactNode;
-  /** Kieu nut: filled (hanh dong chinh), tinted, gray, plain */
-  variant?: 'filled' | 'tinted' | 'gray' | 'plain';
+  /** Kieu nut: filled (hanh dong chinh), tinted, gray, plain; glass va glassProminent la Liquid Glass (iOS 26/27) */
+  variant?: 'filled' | 'tinted' | 'gray' | 'plain' | 'glass' | 'glassProminent';
   /** Vai tro: destructive to mau do, cancel dung cho nut huy */
   role?: 'normal' | 'destructive' | 'cancel';
   size?: 'small' | 'medium' | 'large';
@@ -20,7 +20,7 @@ export function Button({ children, variant = 'filled', role = 'normal', size = '
   return (
     <button
       type="button"
-      className={`hig hig-btn hig-btn--${variant} hig-btn--${size}`}
+      className={`hig hig-btn hig-btn--${variant} hig-btn--${size}${variant.startsWith('glass') ? ` hig-glass hig-glass--interactive${variant === 'glassProminent' ? ' hig-glass--prominent' : ''}` : ''}`}
       style={{ ['--tint' as string]: tintOf(role), fontWeight: role === 'cancel' ? 400 : undefined }}
       disabled={disabled}
       onClick={onClick}
@@ -57,11 +57,11 @@ export function Toggle({ label, checked: initial = false, disabled, style = 'swi
 }
 
 // ---------------- Segmented controls ----------------
-export type SegmentedControlProps = { options: string[]; value?: string; disabled?: boolean; onChange?: (v: string) => void; label?: string };
-export function SegmentedControl({ options, value, disabled, onChange, label = 'Lựa chọn' }: SegmentedControlProps) {
+export type SegmentedControlProps = { options: string[]; value?: string; disabled?: boolean; onChange?: (v: string) => void; label?: string; glass?: boolean };
+export function SegmentedControl({ options, value, disabled, onChange, label = 'Lựa chọn', glass }: SegmentedControlProps) {
   const [sel, setSel] = useState(value ?? options[0]);
   return (
-    <div className="hig hig-seg" role="radiogroup" aria-label={label}>
+    <div className={`hig hig-seg${glass ? ' hig-seg--glass hig-glass' : ''}`} role="radiogroup" aria-label={label}>
       {options.map((o) => (
         <button
           key={o}

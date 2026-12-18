@@ -5,9 +5,9 @@ export type MenuItem =
   | { type: 'separator' };
 
 /** Danh sach lua chon dang menu he thong (dung chung cho pop-up, pull-down, context menu). */
-export function MenuList({ items, title, onClose, style }: { items: MenuItem[]; title?: string; onClose?: () => void; style?: React.CSSProperties }) {
+export function MenuList({ items, title, onClose, style, glass }: { items: MenuItem[]; title?: string; onClose?: () => void; style?: React.CSSProperties; glass?: boolean }) {
   return (
-    <ul className="hig-menu" role="menu" style={style}>
+    <ul className={`hig-menu${glass ? ' hig-glass' : ''}`} role="menu" style={style}>
       {title && <li className="hig-menu__title" role="presentation">{title}</li>}
       {items.map((item, i) =>
         item.type === 'separator' ? (
