@@ -1,0 +1,797 @@
+{
+ "Accessibility": {
+  "skill": "apple-design-accessibility",
+  "md": "- Make essential information perceivable through more than one channel; color, sound, motion, or haptics alone are insufficient.\n- Support larger text and layout reflow, meaningful contrast, and system accessibility preferences. Verify platform-specific target sizes and text guidance in the source.\n- Keep important actions operable with alternate input methods and without precise, complex, or time-sensitive gestures.\n- Provide captions or equivalent access to important audio, and describe meaningful visual information.\n- Reduce cognitive burden through familiar behavior and clear recovery. Respect Reduce Motion, flashing-light accommodations, and relevant simplified experiences.\n\nTest complete tasks with accessibility features enabled. Automated checks and visual inspection help find defects, but do not establish that custom controls, focus, media, and error recovery are usable.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+ },
+ "Inclusion": {
+  "skill": "apple-design-accessibility",
+  "md": "- Examine assumptions in language, examples, images, defaults, and required personal information.\n- Use direct, respectful language that people with different education, cultural backgrounds, and abilities can understand.\n- Avoid stereotypes, exclusionary expressions, unnecessary gender assumptions, and humor that depends on shared cultural context.\n- Represent people and circumstances with appropriate variety. Respect how specific individuals and communities describe themselves.\n- Treat accessibility and localization as part of inclusion from the outset, not as a later cosmetic pass.\n\nReview the experience from perspectives beyond the design team’s own. Prioritize concrete barriers such as an unsuitable required field, an inaccessible instruction, or a misleading default over a superficial checklist of diverse imagery.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+ },
+ "Right to left": {
+  "skill": "apple-design-accessibility",
+  "md": "- Prefer system components and directional layout semantics so the interface mirrors appropriately.\n- Reverse navigation and ordered-progress relationships when their meaning follows reading direction. Do not reverse digits within a number.\n- Keep controls that indicate a real physical direction faithful to that direction.\n- Preserve logos, photographs, and nondirectional real-world symbols. Localize text-bearing or directional icons deliberately instead of mirroring every asset.\n- Handle mixed scripts carefully: align longer paragraphs according to their language, and maintain consistent alignment within lists.\n\nTest with actual Arabic or Hebrew content, numbers, directional controls, and mixed-language labels. Mirroring the entire screenshot can alter meaning and is not a valid substitute for bidirectional layout behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left"
+ },
+ "VoiceOver": {
+  "skill": "apple-design-accessibility",
+  "md": "- Give meaningful controls and images concise, context-specific descriptions. Do not redundantly repeat nearby text or describe purely decorative imagery.\n- Keep accessible names and values synchronized with the visible state.\n- Expose the meaning and interaction of charts and custom graphics, including accessible routes to important data.\n- Group content into understandable units and provide an order that reflects how people need to navigate the task.\n- For custom controls, supply the appropriate accessibility behavior rather than only a label.\n\nNavigate the actual flow with VoiceOver: discover an action, activate it, understand its result, and recover from errors. A list of labels does not verify whether focus changes or interactive content are understandable in context.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover"
+ },
+ "Generative AI": {
+  "skill": "apple-design-ai",
+  "md": "- Choose a concrete user benefit and explain the feature’s capabilities and limitations without overstating reliability.\n- Keep people able to guide, edit, retry, compare, or undo results, and provide a useful experience when AI is unavailable or declined.\n- Explain personal-data handling and obtain appropriate permission for consequential actions.\n- Provide meaningful generation progress and helpful recovery from blocked or unsuitable output.\n- Evaluate harmful, misleading, or unsupported results and offer useful feedback mechanisms.\n\nDistinguish generated content from verified information and completed action. Validate real outputs and correction paths; a friendly assistant voice does not establish accuracy.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+ },
+ "Machine learning": {
+  "skill": "apple-design-ai",
+  "md": "- Decide whether predictions are essential or supplementary, proactive or requested, visible or implicit, and private or shared.\n- Make explicit feedback optional, understandable, and consequential; reflect corrections promptly and persist them.\n- Use multiple signals thoughtfully and avoid trapping people in a narrowing feedback loop.\n- Protect sensitive suggestions and let people control relevant information.\n- Calibrate expectations and explain limitations in ordinary language.\n\nEvaluate mistaken predictions, changing preferences, and cold starts. A design should preserve exploration and recovery instead of treating model confidence as proof that the person wants the suggested action.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+ },
+ "Apple Pay": {
+  "skill": "apple-design-commerce",
+  "md": "- Use Apple Pay for an eligible transaction and the system payment sheet for a coherent checkout.\n- Gather essential product choices before opening payment, and use payment-sheet information rather than asking for it again.\n- Avoid forcing account creation before a purchase when it is unnecessary.\n- Make costs, shipping, and relevant coupon handling clear; report transaction results in the payment flow and provide confirmation afterward.\n- Use approved buttons and marks for their intended roles.\n\nVerify current product, regional, browser, and platform requirements. Do not conflate a payment acceptance logo with a button that starts payment or treat a successful-looking screen as evidence of a completed charge.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/apple-pay"
+ },
+ "In-app purchase": {
+  "skill": "apple-design-commerce",
+  "md": "- Describe digital products and subscription benefits clearly, with the total billing price and relevant recurring terms.\n- Let people experience value before prompting for purchase and use the standard confirmation experience.\n- Keep options distinguishable and avoid asking an existing subscriber to subscribe again.\n- Make restoration, subscription management, cancellation, and purchase help discoverable where applicable.\n- Explain Family Sharing accurately when supported and avoid inventing refund-policy promises.\n\nVerify current App Store rules for the actual region and distribution model. Design success, pending, cancelled, failed, and already-owned states without treating every dismissal as a payment error.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/in-app-purchase"
+ },
+ "Tap to Pay on iPhone": {
+  "skill": "apple-design-commerce",
+  "md": "- Prepare merchant setup and administrative acceptance before the customer is waiting.\n- Provide clear education about supported payment methods and physical presentation.\n- Make Tap to Pay discoverable alongside supported alternatives, with the final amount established before acceptance begins.\n- Show authorization progress and an unmistakable success or decline result.\n- Offer recovery, alternate acceptance, and helpful error guidance when a transaction cannot complete.\n\nDistinguish merchant payment acceptance from a shopper’s Apple Pay checkout. Verify supported devices, provider integration, and regional availability before promising the flow can run.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/tap-to-pay-on-iphone"
+ },
+ "Wallet": {
+  "skill": "apple-design-commerce",
+  "md": "- Offer to add useful passes when issued and provide access to existing passes without duplicate additions.\n- Keep pass fronts focused, recognizable, legible, and appropriate for the supported devices.\n- Update relevant information, set expiration, and use change messages for genuinely time-critical updates.\n- Obtain permission before deleting passes and add related passes together when useful.\n- For identity-related flows, request only needed information at the necessary moment and explain retention.\n\nCheck current pass types, field limits, barcode behavior, artwork specifications, and button requirements. A pass preview is not a validated distributable pass.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/wallet"
+ },
+ "CarPlay": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Design for quick, low-attention interaction while driving, with clear primary content and restrained complexity.\n- Keep essential operation and error recovery in CarPlay rather than requiring an unlocked iPhone.\n- Preserve expected audio behavior and let people choose playback.\n- Maintain legibility across light and dark conditions and test in the vehicle environment.\n- Use appropriate artwork and clear interaction styling.\n\nVerify current permitted categories, templates, entitlements, and hardware behavior. A normal iPhone screen cannot simply be projected into CarPlay and considered suitable for the driving context.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/carplay"
+ },
+ "HomeKit": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Reflect the established hierarchy of homes, rooms, accessories, services, scenes, and automations.\n- Support multiple homes and avoid duplicating conflicting settings.\n- Prefer system setup, explain Home-data access, and preserve people’s existing configuration.\n- Suggest useful names that work with voice interaction and teach relevant commands where helpful.\n- Add custom shortcuts for accessory-specific needs the standard model does not cover.\n\nReview remote state and setup failures without issuing real accessory commands during a design exercise. Verify current integration and naming requirements before implementing.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/homekit"
+ },
+ "iCloud": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Keep content and useful app state available across devices without requiring manual synchronization.\n- Preserve a useful experience when iCloud is unavailable.\n- Respect storage and make conflicts prompt and understandable to resolve.\n- Explain the consequences of deletion across synchronized devices.\n- Include relevant cloud content in search and preserve game progress when appropriate.\n\nDistinguish local success from completed synchronization. Review offline edits, reconnection, conflicts, and deletion rather than implying that every visible change has already reached every device.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/icloud"
+ },
+ "iMessage apps and stickers": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Focus an iMessage app on one primary experience within the conversation.\n- Keep essential functions available in compact presentation and reserve text editing for expanded presentation where appropriate.\n- Surface relevant content from the main app when useful.\n- Make stickers expressive, inclusive, and useful in varied conversations, with localized alternative descriptions.\n\nCheck current icon and sticker specifications before export. Design the composition and selection experience without sending a message as part of an unapproved test.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/imessage-apps-and-stickers"
+ },
+ "Maps": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Keep maps interactive where useful and choose emphasis suited to the task.\n- Make selected places clear, cluster overlapping points, and maintain sufficient contrast for custom controls.\n- Preserve required Apple attribution and legal access.\n- Avoid duplicate information in place cards and keep the relevant location visible.\n- For indoor maps, adjust detail by zoom, expose floors, and retain useful surrounding context.\n\nReview location-denied, dense, sparse, and resized presentations. A map should help people understand place and context rather than serve as an unexplained decorative background.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/maps"
+ },
+ "NFC": {
+  "skill": "apple-design-connected-technologies",
+  "md": "- Provide clear, approachable instructions for the scan and use the system scanning experience.\n- Avoid implying that the phone must physically touch the object.\n- Support appropriate background and in-app reading paths where available.\n\nVerify supported devices and tag behavior for the intended task. Design cancellation, an unreadable tag, and successful handoff so the person understands the result without needing to know the radio technology.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/nfc"
+ },
+ "Boxes": {
+  "skill": "apple-design-content",
+  "md": "- Use a box to identify a relatively small, logically related group of information or controls.\n- Provide a brief descriptive title only when it clarifies the group.\n- Use spacing and alignment to express relationships inside the box instead of repeatedly nesting borders.\n\nChoose grouping according to meaning. A screen of unrelated bordered cards can weaken hierarchy, while a restrained group can make a form or inspector easier to scan.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/boxes"
+ },
+ "Charting data": {
+  "skill": "apple-design-content",
+  "md": "- Begin with the insight or decision the chart should support.\n- Prefer familiar chart types; teach an unfamiliar representation when the task truly benefits from it.\n- Keep the initial view focused, allowing people to request additional detail.\n- Match size and information density to the chart’s function and available space.\n- Maintain continuity of scales, colors, and meaning across related charts, changing them only for a clear reason.\n\nAdd descriptive context and accessible access to the important information. A chart is useful when it reveals relationships, not simply because it makes a screen more visually varied.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data"
+ },
+ "Charts": {
+  "skill": "apple-design-content",
+  "md": "- Select marks, axes, and ranges to communicate the actual question in the data.\n- Use meaningful bounds and familiar tick sequences; avoid scales that misrepresent comparisons.\n- Provide a descriptive title or summary and maintain a clear hierarchy among data, labels, and grid lines.\n- Do not hide essential information behind interaction or rely only on color.\n- Make interactive data accessible through appropriate semantics and navigation, considering Audio Graphs where useful.\n\nVerify units, formatting, legends, and keyboard or assistive interaction. Describe what the data means rather than only describing the graphic’s appearance.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+ },
+ "Collections": {
+  "skill": "apple-design-content",
+  "md": "- Use collections for visually led, ordered content, especially images.\n- Prefer familiar grid or row arrangements unless a custom layout adds real value.\n- Make items easy to identify and select, with clear feedback for insertion, deletion, or reordering.\n- Consider a table for primarily textual data.\n\nTreat dynamic layout changes carefully so content does not unexpectedly move away from the person’s target. Verify the collection with mixed content, missing artwork, long labels, and the intended input methods.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/collections"
+ },
+ "Gauges": {
+  "skill": "apple-design-content",
+  "md": "- Use a gauge to show a current numeric value in a meaningful range.\n- Label the current value and endpoints succinctly where needed to explain that range.\n- Use color or a gradient as additional context, keeping the meaning available without color alone.\n- Choose a continuous or other supported style based on the range and platform.\n\nDistinguish a measured value from operation progress. A gauge needs understandable units and range semantics; it should not resemble a loading indicator when no task is underway.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/gauges"
+ },
+ "Image views": {
+  "skill": "apple-design-content",
+  "md": "- Use an image view when displaying the image is the view’s primary job.\n- Choose appropriate scaling and cropping and preserve legibility when placing text over an image.\n- Keep animated frames consistently sized.\n- Use a real button for a clickable image and an image well when the image itself is editable on Mac.\n\nFor interface actions, prefer a symbol or glyph with appropriate semantics. A decorative image view should not silently acquire interaction without the focus, labels, and feedback that interaction requires.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/image-views"
+ },
+ "Image wells": {
+  "skill": "apple-design-content",
+  "md": "- Use an image well when people need to replace or edit the displayed image through standard interactions.\n- Support appropriate paste, copy, deletion, and drag-and-drop behavior.\n- Make the standard editing commands available when the corresponding operations are supported.\n- Restore a sensible default if deleting the image cannot leave the interface empty.\n\nKeep the difference between viewing and replacing the image apparent. Review selection and keyboard behavior so the editable surface does not act like an unexplained drop target.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/image-wells"
+ },
+ "Labels": {
+  "skill": "apple-design-content",
+  "md": "- Use labels for short, noneditable text that identifies controls, content, or context.\n- Prefer system typography and semantic label colors to communicate hierarchy and adapt to appearance.\n- Let people select and copy useful text when that supports their task.\n\nCheck long translations and larger text in the actual container. Static text is not necessarily decorative: ensure meaningful labels remain available to assistive technology without redundant repetition around related controls.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/labels"
+ },
+ "Lists and tables": {
+  "skill": "apple-design-content",
+  "md": "- Prefer lists or tables for text-led content and attributes people need to scan or compare.\n- Use meaningful row styles, concise content, and clear selection feedback.\n- Preserve readability of long values and provide descriptive column headings.\n- Offer editing, ordering, sorting, or column resizing when these support the task.\n- For Mac hierarchical data, consider an outline rather than a plain table.\n\nCheck platform-specific row accessories and focus behavior. An information button should reveal information about the row; it should not silently perform an unrelated action.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+ },
+ "Lockups": {
+  "skill": "apple-design-content",
+  "md": "- Use a lockup to combine related content, a header, and a footer into one focusable unit on supported platforms.\n- Keep sizes consistent within a row or group and leave enough space for focused expansion.\n- Choose the appropriate card, caption, monogram, or poster treatment for the content.\n- Prefer a recognizable image over initials for a person when available.\n\nReview all focus states and nearby elements together. A lockup should behave as one coherent target rather than a set of disconnected labels and images.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/lockups"
+ },
+ "Progress indicators": {
+  "skill": "apple-design-content",
+  "md": "- Use determinate progress when the amount of work is known and report advancement honestly.\n- Use an indeterminate state when needed, moving to determinate behavior when progress becomes measurable.\n- Keep placement stable and avoid switching between circular and bar forms during the task.\n- Offer cancellation when feasible, explaining meaningful consequences before stopping.\n- Remove the indicator when work completes and provide context only when it is useful.\n\nInspect stalls, retries, and background work. Do not simulate a precise percentage without evidence, or block the entire interface for work that can proceed independently.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+ },
+ "Rating indicators": {
+  "skill": "apple-design-content",
+  "md": "- Use a rating indicator for a ranking or score, with symbols whose meaning people recognize.\n- Make adjustment easy when the rating is editable.\n- Keep spacing consistent and verify how the native component rounds values; this indicator displays whole symbols rather than partial ones.\n\nDistinguish viewing an existing rating from entering one. A custom symbol should remain understandable and accessible, not merely match the brand.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/rating-indicators"
+ },
+ "Scroll views": {
+  "skill": "apple-design-content",
+  "md": "- Preserve standard scrolling gestures and shortcuts, and make additional content discoverable.\n- Avoid nesting scroll containers with the same orientation.\n- Use paging, automatic positioning, or zoom limits only where they support the content.\n- Apply scroll-edge effects when content moves behind floating interface elements, generally using the automatic style and one effect per view.\n- On visionOS, evaluate Look to Scroll for primary reading or browsing content with clear scroll regions.\n\nReview sticky controls, keyboard avoidance, restored position, and accessibility. A custom scroll animation should not interfere with system interaction or obscure the person’s place.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+ },
+ "Status bars": {
+  "skill": "apple-design-content",
+  "md": "- Preserve access to system status information in ordinary use.\n- Prevent content beneath the status region from making that information difficult to see.\n- Hide the status bar temporarily only when it improves a full-screen experience, such as media.\n\nTest layout and legibility as appearance and orientation change. Permanent removal should not be a default styling choice, because time, connectivity, and battery information remain useful context.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/status-bars"
+ },
+ "Web views": {
+  "skill": "apple-design-content",
+  "md": "- Use a web view to embed appropriate rich web content inside the app.\n- Provide forward and back navigation when people can follow links and need to retrace their steps.\n- Consult the source’s guidance before using embedded web views as the foundation of a browser experience.\n\nMake the transition between native and web content understandable. Review navigation, loading, and error states rather than presenting the successful HTML view as the whole experience.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/web-views"
+ },
+ "Buttons": {
+  "skill": "apple-design-controls",
+  "md": "- Use a button for an immediate action and make the outcome clear through text or an established symbol.\n- Use the appropriate role for primary, cancel, and destructive actions. A destructive choice should not become the primary default merely because it is likely.\n- Distinguish the preferred action through style rather than arbitrary size differences.\n- Provide a visible pressed state and truthful feedback if completion takes time.\n- Give custom controls the full interaction and accessibility behavior of a button.\n\nInspect platform guidance before choosing shapes or widths. For example, full-width primary buttons are useful on Apple Watch, while current iOS layout guidance takes a different approach.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+ },
+ "Color wells": {
+  "skill": "apple-design-controls",
+  "md": "- Use a color well to show and adjust the color of a selected object or attribute.\n- Prefer the system color picker for a familiar set of selection methods and controls.\n- Keep the connection between the well and the affected content evident.\n\nEvaluate a custom picker only for a concrete need that the system interface cannot meet. Inspect the platform section before specifying persistent picker behavior or multiple wells, and provide accessible naming that identifies the property being changed.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/color-wells"
+ },
+ "Combo boxes": {
+  "skill": "apple-design-controls",
+  "md": "- Use a combo box when people need both suggested values and the ability to enter a custom value.\n- Populate it with a meaningful default and a label that explains the kind of value expected.\n- Keep suggestions relevant and short enough for the field’s width.\n- Do not imply that entering a custom value automatically adds it to the predefined list.\n\nChoose a stricter selection control when arbitrary input is invalid. Verify validation and keyboard behavior so the distinction between a suggestion and a required option stays clear.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/combo-boxes"
+ },
+ "Digit entry views": {
+  "skill": "apple-design-controls",
+  "md": "- Use the full-screen digit-entry presentation for a focused numeric sequence such as a PIN on a supported platform.\n- State why the digits are requested with an appropriate title or prompt.\n- Use secure digit fields for private codes.\n\nCheck platform availability and the native interaction before choosing this specialized control. A general numeric form field does not necessarily need to interrupt the entire screen with a digit-entry view.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/digit-entry-views"
+ },
+ "Disclosure controls": {
+  "skill": "apple-design-controls",
+  "md": "- Use disclosure to defer details or secondary functionality until they are relevant.\n- Give a disclosure triangle a descriptive label that explains what will expand.\n- Place a disclosure button near the content it reveals, and avoid multiple competing disclosure buttons within one view.\n- Preserve a clear distinction between expanding content and navigating to another screen.\n\nRead the platform-specific examples before choosing the indicator. Verify expanded and collapsed layouts, focus, and label meaning so hidden content remains discoverable without becoming a required guessing exercise.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls"
+ },
+ "Pickers": {
+  "skill": "apple-design-controls",
+  "md": "- Use a picker for a meaningful set of distinct values, especially when typing would introduce avoidable errors.\n- Keep options predictably ordered and compatible with localization.\n- Choose date-picker style according to available space and the way people need to specify the date or time.\n- Avoid an unnecessary navigation transition just to expose the picker.\n- Reduce minute granularity when the task does not need precision.\n\nCheck how the selected framework adapts the control on the target platform. A wheel, calendar, compact field, or other native style should support the actual choice rather than imitate a screenshot from another device.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/pickers"
+ },
+ "Pop-up buttons": {
+  "skill": "apple-design-controls",
+  "md": "- Use a pop-up button for one selection from a flat set of mutually exclusive choices.\n- Show a useful default and make the purpose predictable before the menu opens.\n- Keep the selected value understandable after the menu closes.\n- Consider this compact presentation when displaying every option simultaneously adds little value.\n- Add a custom option only when it offers a meaningful extension to the available choices.\n\nDistinguish selection from action: a pop-up generally represents the current option, while a pull-down menu commonly performs a command. Use the actual platform behavior in the implementation.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+ },
+ "Pull-down buttons": {
+  "skill": "apple-design-controls",
+  "md": "- Use a pull-down button for commands or items directly associated with the button’s purpose.\n- Keep the menu focused; a single pull-down should not absorb every action in the view.\n- Use concise labels and meaningful icons only where they help recognition.\n- Make destructive consequences visible and provide appropriate confirmation when required.\n- A More menu can hold secondary actions on iOS and iPadOS.\n\nUnlike a pop-up selection, choosing an item typically performs an action. Make the initiating button’s meaning clear enough that people can predict the category of commands before opening the menu.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+ },
+ "Segmented controls": {
+  "skill": "apple-design-controls",
+  "md": "- Use segments for a small set of closely related choices affecting the same object, state, or view.\n- Keep segment presentation and sizing consistent; prefer either text or icons throughout the group.\n- Use concise noun labels that identify the available choices.\n- Distinguish selection rules: some Mac segmented controls permit multiple selections, while many other uses represent one choice.\n- For Mac main-window view switching, consider the platform’s tab-view pattern; for TV filtering, consider a split view.\n\nAvoid turning a segmented control into a crowded row of unrelated commands or top-level destinations. Review localization and focus spacing before committing to the layout.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls"
+ },
+ "Sliders": {
+  "skill": "apple-design-controls",
+  "md": "- Use a slider for values within a range where dragging is a useful way to adjust them.\n- Make minimum and maximum meaning clear and use familiar directionality, including appropriate RTL behavior.\n- Add a field or stepper when people also need exact values or large changes.\n- Provide live feedback when it helps people understand the effect; consider ticks and labels where precision matters.\n- For iOS and iPadOS audio volume, use the system volume interface rather than a custom generic slider.\n\nVerify keyboard and accessibility adjustment, bounds, and value formatting. A visually smooth control still needs a usable precise alternative when the task demands accuracy.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sliders"
+ },
+ "Steppers": {
+  "skill": "apple-design-controls",
+  "md": "- Use a stepper to increase or decrease a value by meaningful increments.\n- Display the current value nearby and make its relationship to the control obvious.\n- Pair it with editable numeric entry when traversing a large range would require excessive interaction.\n- On Mac, consider supported accelerated adjustment for large ranges.\n\nSpecify bounds, units, increment size, and behavior at the limits. Avoid using a stepper merely because the value is numeric; the expected frequency and size of changes determine whether it is suitable.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/steppers"
+ },
+ "Text fields": {
+  "skill": "apple-design-controls",
+  "md": "- Use fields for short, specific input and communicate the requested information with a clear label and helpful hint.\n- Choose the appropriate keyboard, secure-entry treatment, formatting, and return-key behavior.\n- Keep focus order predictable and space related fields consistently.\n- Validate at a useful moment and show actionable correction near the field without discarding entered data.\n- Use native formatting for numeric input and consider clear buttons where the platform supports them.\n\nMinimize entry on TV and Watch. Check long values, large text, localization, paste, hardware keyboards, and autofill where relevant rather than validating only a short ideal example.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/text-fields"
+ },
+ "Text views": {
+  "skill": "apple-design-controls",
+  "md": "- Use a text view for longer, multiline, styled, or editable text.\n- Preserve legibility with suitable text styling and scrolling when content exceeds the available area.\n- Let people select and copy useful content even when they cannot edit it.\n- For editable views, choose the appropriate keyboard and maintain familiar text interactions.\n\nDistinguish reading from editing states and verify how the view behaves with long content and larger text. Do not substitute a single-line field for a writing task that needs paragraphs and navigation within text.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/text-views"
+ },
+ "Toggles": {
+  "skill": "apple-design-controls",
+  "md": "- Use a toggle for a clearly named pair of opposing states, with an obvious current value.\n- Choose the platform’s suitable representation instead of using switches everywhere.\n- On iOS and iPadOS, use switch-style toggles in list rows; outside a list, consider a button with a selected state.\n- On Mac, distinguish emphasized settings, hierarchical checkboxes, and mutually exclusive radio choices.\n- Keep mixed checkbox states accurate where parent and child settings differ.\n\nWrite the setting so its enabled meaning is clear. Verify state changes and accessible values; a colored shape alone may not communicate whether the control is on or off.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+ },
+ "Token fields": {
+  "skill": "apple-design-controls",
+  "md": "- Use tokens when individual text entries represent discrete, manipulable entities such as recipients.\n- Offer relevant suggestions while typing, then make conversion into tokens predictable.\n- Consider alternate ways to commit text as a token and choose a suggestion delay that fits the task.\n- Add contextual actions when they provide useful detail or manipulation of a token.\n\nKeep the entity’s identity and selection state understandable. Review editing, deleting, reordering, and moving entries with both keyboard and pointer; tokenization should reduce complexity instead of hiding what the underlying text means.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields"
+ },
+ "Virtual keyboards": {
+  "skill": "apple-design-controls",
+  "md": "- Select a system keyboard that matches the expected data, and use a return-key label that describes the next step.\n- Use the keyboard layout guide and appropriate accessory placement so fields remain visible and reachable.\n- Replace the keyboard with a custom input view only when it serves the task better than standard entry.\n- For a custom keyboard extension, preserve an obvious way to switch keyboards and avoid duplicating system features.\n- Use standard keyboard sound behavior where applicable.\n\nAccount for floating, resized, or dismissed keyboards on supported platforms. Virtual keyboards are not a substitute for testing physical-keyboard shortcuts and focus separately.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards"
+ },
+ "App icons": {
+  "skill": "apple-design-foundations",
+  "md": "- Build a distinctive, simple identity that remains recognizable across platforms and appearances.\n- For current layered workflows, create clear foreground shapes, a supporting background, and appropriately unmasked layers. Prefer vector source artwork where supported.\n- Keep essential content centered so masking and platform effects do not crop it. Let the system provide its intended visual effects.\n- Preserve recognizable features between light, dark, and tinted variants; review each variant next to system icons.\n- Use text only when essential, and avoid recreating interface elements or Apple hardware.\n\nRead the current platform specifications before exporting. Layer counts, shapes, safe zones, sizes, and rendering differ by platform; inspect Icon Composer previews and small system placements rather than delivering one generic rounded-square image.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+ },
+ "Branding": {
+  "skill": "apple-design-foundations",
+  "md": "- Express identity through the app icon, language, considered accents, and typography that remains usable.\n- Keep content and the person’s task dominant. Repeating the logo throughout the interface rarely adds useful context.\n- Preserve standard interaction patterns so distinctive styling does not create unnecessary learning work.\n- Treat a launch screen as a transition into usable content, not as an advertisement.\n- Check Apple’s current trademark and asset requirements when using platform marks.\n\nJudge each branded element by the role it serves. A custom font, color, or animation should preserve hierarchy, accessibility, and recognizable control behavior. Apply the brand consistently without requiring every screen or system surface to carry a prominent logo.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/branding"
+ },
+ "Color": {
+  "skill": "apple-design-foundations",
+  "md": "- Define colors by meaning and keep those meanings consistent. Prefer dynamic semantic system colors for standard roles.\n- Do not copy a system color’s current RGB value into a fixed token or reuse a semantic role for unrelated meaning.\n- Test light, dark, increased-contrast, translucent, and content-dependent contexts on representative displays and in different lighting.\n- Pair important color distinctions with labels, shapes, or other cues. Consider cultural interpretation as well as visual accessibility.\n- Apply tint carefully to Liquid Glass and its labels; colorful content underneath can reduce clarity.\n- Preserve appropriate image color profiles and inspect wide-color assets where supported.\n\nChoose brand color variants by their behavior in each context, not by assuming one accent works equally well on every background.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/color"
+ },
+ "Dark Mode": {
+  "skill": "apple-design-foundations",
+  "md": "- Respect the system appearance preference and generally avoid adding a redundant app-specific appearance setting.\n- Design both appearances deliberately. Use adaptive backgrounds and semantic label colors instead of simply inverting a light palette.\n- Check content, artwork, icons, and controls against the actual background and material. Provide separate assets when one version cannot remain clear.\n- Use system text-entry surfaces and background roles to preserve appropriate contrast and elevation behavior.\n- Consider a permanently dark interface only when the experience itself gives a strong reason, such as a specialized immersive context.\n\nInspect mixed content, bright images, disabled controls, and elevated surfaces. A readable main screen does not prove that sheets, fields, and custom graphics work in both appearances.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+ },
+ "Icons": {
+  "skill": "apple-design-foundations",
+  "md": "- Give each interface icon a recognizable concept and a simple silhouette. Use familiar symbols for familiar actions.\n- Keep stroke weight, visual scale, and treatment consistent with neighboring text and controls; adjust optical alignment when needed.\n- Provide an accessible label for meaningful custom icons. Avoid text embedded in a glyph unless the concept requires it and localization is addressed.\n- Prefer vector assets for custom interface icons, and test at the smallest actual presentation size.\n- Distinguish interface glyphs from expressive app icons. Do not imitate Apple hardware as custom artwork.\n\nFor document icons, consult platform-specific guidance on simplified small variants and placement around the folded corner. An icon’s source canvas size does not establish its perceived weight in the interface.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/icons"
+ },
+ "Images": {
+  "skill": "apple-design-foundations",
+  "md": "- Supply artwork with suitable resolution and color profiles for the supported displays. Prefer scalable vectors for applicable 2D graphics.\n- Balance raster quality with memory and rendering cost; inspect assets on actual devices where possible.\n- For tvOS layered artwork, use meaningful foreground and background separation, an opaque background, restrained depth, and safe zones for focus movement.\n- For spatial imagery, preserve visual comfort, place related text carefully, and use immersive presentation for appropriate moments.\n- Verify platform-specific formats and scale factors before export.\n\nDo not assume cropping, transparency, or a single bitmap variant works everywhere. Preview the final presentation, including parallax, masks, enlarged display, and overlays that can change readability.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/images"
+ },
+ "Layout": {
+  "skill": "apple-design-foundations",
+  "md": "- Establish hierarchy through grouping, alignment, position, and space. Keep essential information and controls easy to locate.\n- Let content extend into available space while respecting safe areas for interactive elements and system features.\n- Distinguish navigation and controls from the content they operate on. Use progressive disclosure where it improves comprehension.\n- Adapt continuously to window size, text size, localization, and orientation while maintaining recognizable relationships.\n- On iOS, aim to support both orientations and consult the current guidance before defaulting to full-width buttons. On iPad, preserve a useful wider layout as long as it remains workable while resizing. On iPhone Duo, adapt through size classes rather than per-pose layouts, and keep interactive content out of reserved regions such as the fold and the vertical bar rail ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)).\n\nUse current platform layout guides and inspect actual content at narrow and intermediate widths. Device dimensions and size-class tables are reference data to verify, not universal constants to embed in every design.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+ },
+ "Materials": {
+  "skill": "apple-design-foundations",
+  "md": "- Reserve Liquid Glass for the navigation and control layer. Use standard materials when separating elements within content.\n- Apply effects selectively; repeating glass treatments throughout the content weakens hierarchy and can obscure what matters.\n- Choose material variants by context and meaning. The clear Liquid Glass variant is intended for placement over visually rich backgrounds.\n- Check text and symbol legibility against changing content, not just a fixed sample image.\n- In visionOS windows, preserve the translucent system treatment unless a specific task requires another approach.\n\nPrefer native material behavior and check the target OS before choosing APIs. A static blur or opacity value is not an equivalent specification for all of the material’s adaptive behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+ },
+ "Motion": {
+  "skill": "apple-design-foundations",
+  "md": "- Give motion a communication purpose: continuity, feedback, status, or an understandable change of state.\n- Keep feedback brief and responsive to the person’s action. Repeated routine interactions seldom need extra animation.\n- Allow interruption or cancellation when appropriate, and honor preferences that reduce motion.\n- Prefer established component motion when it already describes the interaction correctly.\n- In spatial experiences, avoid sustained oscillation, unnecessary peripheral movement, and moving large surroundings in ways that can disorient people. Consider fades for relocation and a stable reference where useful.\n\nEvaluate the transition with real input and reduced-motion settings. A polished animation preview is insufficient if the transition delays control, loses context, or becomes uncomfortable in repeated use.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+ },
+ "SF Symbols": {
+  "skill": "apple-design-foundations",
+  "md": "- Choose a symbol that matches the action’s established meaning and verify its availability on the minimum supported OS.\n- Match weight and scale to surrounding typography. Select monochrome, hierarchical, palette, or multicolor rendering based on clarity in the real context.\n- Use variable color for changing values or activity; use hierarchy to express layers or depth.\n- Animate symbols only when the effect communicates a relevant event or state. Check reduced-motion behavior and repeated use.\n- For custom symbols, test all required weights, variants, layer annotations, rendering modes, and animations; supply accessibility descriptions.\n\nConsult the current SF Symbols catalog and usage restrictions. Do not invent symbol names or assume a symbol introduced in the current release exists on older targets.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols"
+ },
+ "Typography": {
+  "skill": "apple-design-foundations",
+  "md": "- Use text styles and weight to express information hierarchy, maintaining that hierarchy as text grows.\n- Prefer system fonts and styles when they fit the product. Custom fonts need equivalent scaling, legibility, and accessibility behavior.\n- Avoid fragile thin weights at small sizes. Evaluate type at realistic device viewing distances.\n- Reflow layouts at larger sizes; keep essential text available instead of truncating it or shrinking it to fit fixed containers.\n- Scale meaningful symbols with associated text. Keep the number of typefaces limited enough that hierarchy remains clear.\n\nVerify current per-platform recommended sizes, Dynamic Type tables, and tracking guidance when exact values are needed. Do not treat one iPhone body size as the minimum for every platform or every text role.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+ },
+ "Writing": {
+  "skill": "apple-design-foundations",
+  "md": "- Establish a consistent product vocabulary and voice, then adapt tone to the situation: celebration, instruction, and failure need different treatment.\n- Use concise, action-oriented labels that predict the result. Prefer meaningful link text over generic directions.\n- Keep language accessible and localizable. Avoid unexplained jargon, culture-dependent jokes, and assumptions about identity.\n- Make empty states useful with an appropriate next action. Place errors near the problem and explain how to recover without blaming the person.\n- Keep multi-step labels, capitalization, and terminology consistent; use the correct interaction words for the device.\n\nReview text in its real layout, including long translations and assistive output. Text should remove uncertainty about the task, not merely make a screen sound friendly.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/writing"
+ },
+ "Designing for games": {
+  "skill": "apple-design-games",
+  "md": "- Reach playable value quickly with strong defaults and learning through play.\n- Adapt text, controls, menus, and artwork to each display and input model.\n- Support the platform’s normal inputs as well as appropriate optional controllers.\n- Provide accessible cues, personalization, and inclusive representation.\n- Use system gaming, saved progress, audio, or haptics where they enrich the experience.\n\nReview actual gameplay as well as menus. Defer nonessential accounts, downloads, ratings, and purchases rather than placing every integration before the first playable moment.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-games"
+ },
+ "Game Center": {
+  "skill": "apple-design-games",
+  "md": "- Place social access in appropriate menu contexts without overlapping controls or distracting from play.\n- Use current Game Center artwork and terminology.\n- Make achievement states and progress understandable with suitable descriptions and assets.\n- Choose leaderboards and challenges that reflect meaningful, playable goals.\n- Handle overlays and multiplayer activities without losing the game’s state or leaving play running inappropriately.\n\nVerify current support for achievements, challenges, activities, and platform-specific access. Do not assume an older dashboard-only integration represents every current Game Center experience.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/game-center"
+ },
+ "Game controls": {
+  "skill": "apple-design-games",
+  "md": "- Support default platform input and detect connected controllers, updating prompts to match the actual device.\n- Map movement, camera, selection, and Back behavior predictably.\n- Keep touch controls reachable, appropriately sized, and responsive with visible press states.\n- Let players customize relevant key bindings and use comfortable key placement.\n- Support controller changes and multiple controllers where the game needs them.\n\nTest during gameplay, including connection changes and accessibility alternatives. Controller symbols should correspond to the connected device instead of generic labels that require translation.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/game-controls"
+ },
+ "Activity rings": {
+  "skill": "apple-design-health",
+  "md": "- Use Activity rings only for an individual’s established Move, Exercise, and Stand information.\n- Preserve their native appearance, meanings, colors, and margins.\n- Match associated labels to the corresponding metric where color is used.\n- Keep unrelated ring-shaped metrics visually distinct.\n- Avoid decorative, branding, or duplicate-notification uses.\n\nCheck the supported platform presentation, including differences between iPhone configurations and Watch. Do not borrow the recognizable ring treatment for revenue, hydration, team scores, or other unrelated measures.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/activity-rings"
+ },
+ "CareKit": {
+  "skill": "apple-design-health",
+  "md": "- Match task presentation to the care activity: a simple action, instructions, event log, checklist, or structured set of steps.\n- Keep descriptions accurate and simple, adding useful visual instruction for complex tasks.\n- Present trends and progress with clear units, labels, and appropriate aggregation.\n- Request health access contextually and preserve system sharing controls.\n- Use notifications sparingly and keep branding subordinate to the care task.\n\nCheck the current framework and care-plan model instead of assuming older component versions are still the implementation target. Clinical instructions and measurement interpretation require domain review beyond the HIG.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/carekit"
+ },
+ "HealthKit": {
+  "skill": "apple-design-health",
+  "md": "- Request health information only for an appropriate health or fitness purpose and only when needed.\n- Explain the requested data in the system permission experience and use system privacy settings to manage sharing.\n- Provide a coherent account of how health information is handled.\n- Use Activity rings only for their established individual activity metrics.\n- Follow approved Apple Health naming and artwork rules; avoid exposing framework terminology in ordinary user instructions.\n\nSeparate interface design from interpreting medical data. Verify current platform and health-data requirements before implementation or any claim about appropriate collection.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/healthkit"
+ },
+ "ResearchKit": {
+  "skill": "apple-design-health",
+  "md": "- Preserve the onboarding order: introduce the study, establish eligibility, obtain informed consent, then request device or data access.\n- Break complex consent information into understandable sections and assess understanding when appropriate.\n- Make surveys and active tasks clear enough to complete reliably.\n- Offer useful personal-data management and a dashboard that explains participation progress.\n\nDo not collapse study consent into a system permission dialog. Verify the study’s approved protocol and current framework requirements with the responsible team; interface clarity alone does not establish valid research consent.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/researchkit"
+ },
+ "Workouts": {
+  "skill": "apple-design-health",
+  "md": "- Prioritize relevant metrics and easy-to-use controls during an active workout.\n- Visually distinguish the active session and keep text readable while moving.\n- Explain what is recorded when sensor data is unavailable.\n- Provide a useful completion summary and avoid retaining extremely brief accidental sessions as meaningful workouts.\n- Use Activity rings only for their intended metrics.\n\nReview start, pause, resume, end, accidental activation, and missing-data states on the intended device. Do not let unrelated messages or secondary settings distract from the physical activity.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/workouts"
+ },
+ "Action button": {
+  "skill": "apple-design-inputs",
+  "md": "- Expose essential functions that benefit from quick access through the Action button.\n- Use short descriptive action names and prefer system instruction for discovering the feature.\n- On iPhone, let appropriate actions complete without unnecessarily leaving the current context.\n- On Apple Watch Ultra, use subsequent presses for useful progression through an activity and respect the documented pause combination.\n\nCheck device and platform support and the person’s configured action. Do not assume the app owns the button globally or can redefine system-level behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/action-button"
+ },
+ "Apple Pencil and Scribble": {
+  "skill": "apple-design-inputs",
+  "md": "- Make drawing begin promptly at contact, with feedback that tracks the mark and supported pressure or angle behavior.\n- Accommodate both hands and transitions between Pencil and finger input.\n- Use hover to preview an effect, not to commit an action.\n- Respect double-tap preferences; keep squeeze actions discrete and reversible, and reserve barrel roll for marking behavior.\n- Support Scribble in relevant fields, keeping the writing area stable and spacious while people write.\n\nVerify hardware capabilities before promising hover, squeeze, or roll. Test latency, palm interaction, and handedness on compatible devices when available.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble"
+ },
+ "Camera Control": {
+  "skill": "apple-design-inputs",
+  "md": "- Use concise control names, recognizable symbols, and units for displayed values.\n- Keep the viewfinder clear enough for the system overlay and minimize competing controls during adjustment.\n- Offer controls that fit the active camera mode, with meaningful default or prominent values.\n- Support direct launch into the camera experience where available.\n\nVerify current device compatibility and APIs; the source’s original examples are not an exhaustive list of future hardware. Review the bezel interaction on a real supported device before asserting ergonomic quality.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/camera-control"
+ },
+ "Digital Crown": {
+  "skill": "apple-design-inputs",
+  "md": "- On Watch, use the Crown for expected navigation and appropriate data inspection.\n- Provide visible feedback that follows rotation speed, with native haptics when they fit the task.\n- Keep the active effect of rotation understandable.\n- On Vision Pro, preserve the Crown’s system role rather than treating it as an arbitrary app control.\n\nCheck platform-specific guidance before assigning behavior. Crown input should complement the visible task and remain predictable when the view changes.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/digital-crown"
+ },
+ "Focus and selection": {
+  "skill": "apple-design-inputs",
+  "md": "- Distinguish focus, selection, and activation according to the platform and task.\n- Use native focus appearance and movement where possible, with logical order for custom content.\n- Avoid moving focus unexpectedly without the person’s interaction.\n- On TV, leave space for focus effects and preserve separate activation when selecting would open new content.\n- Use suitable focus treatment for text fields versus lists or collections.\n\nReview every reachable target, including empty and disabled states. A visible highlight does not prove that sequential navigation reaches the correct controls or returns to a sensible place.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/focus-and-selection"
+ },
+ "Gestures": {
+  "skill": "apple-design-inputs",
+  "md": "- Preserve familiar gesture meanings and respond promptly.\n- Provide another route to important actions, particularly when a gesture is hidden, precise, or complex.\n- Add custom gestures only for a concrete need and teach them in context.\n- Do not conflict with system gestures; shortcut gestures should supplement familiar interactions.\n- In visionOS, support comfortable direct and indirect input without requiring a particular hand or body position.\n\nReview cancellation, simultaneous gestures, system-edge interactions, and alternate inputs. On Watch, check current double-tap guidance before assigning a primary action that competes with scrolling.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/gestures"
+ },
+ "Gyroscope and accelerometer": {
+  "skill": "apple-design-inputs",
+  "md": "- Use motion sensing only when it gives people a clear benefit.\n- Outside active gameplay, avoid making device motion the primary method of manipulating the interface.\n- Verify sensor and platform support before depending on a measurement.\n\nProvide a usable alternative when motion cannot be performed comfortably or reliably. Consider how people use the device while seated, mounted, or moving in the real world, rather than assuming a single ideal posture.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/gyro-and-accelerometer"
+ },
+ "Keyboards": {
+  "skill": "apple-design-inputs",
+  "md": "- Support standard editing, navigation, and command shortcuts, plus Full Keyboard Access where possible.\n- Create custom shortcuts for frequent app-specific work, preserving established modifier conventions.\n- Avoid borrowing a standard shortcut or extending an unrelated one with an extra modifier.\n- Let the system handle localization and mirroring where supported.\n- Make commands and shortcut titles understandable without a pointer.\n\nTrace the task with a physical keyboard: entering, leaving, selecting, activating, and cancelling. Hardware keyboard behavior is distinct from choosing a suitable onscreen keyboard.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards"
+ },
+ "Nearby interactions": {
+  "skill": "apple-design-inputs",
+  "md": "- Design from a meaningful physical-world task, using distance, direction, and context.\n- Give continuous, understandable feedback as relative position changes.\n- Provide an alternative way to complete the task.\n- Explain positioning and intervening obstacles when they affect the experience.\n- Use the platform’s permission and privacy-preserving session model.\n\nVerify compatible hardware and test in real environments. Proximity alone does not establish intent, successful transfer, or permission to perform an unrelated action.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/nearby-interactions"
+ },
+ "Pointing devices": {
+  "skill": "apple-design-inputs",
+  "md": "- Preserve familiar mouse and trackpad gestures and system-wide meanings.\n- Use standard pointer shapes and effects for standard interactions.\n- Provide comfortable hit regions, including adjacent toolbar targets, even when a pointer offers precision.\n- Keep touch, pointer, and keyboard routes consistent in purpose.\n- Use custom hover or pointer effects only to communicate useful state or behavior.\n\nVerify selection, modifiers, hidden controls, and switching between input devices. Hover should help predict an action without becoming the sole way to discover essential information.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices"
+ },
+ "Remotes": {
+  "skill": "apple-design-inputs",
+  "md": "- Preserve standard remote gestures, focus behavior, Back navigation, and playback controls.\n- Distinguish a deliberate press from a light or accidental touch.\n- Provide immediate feedback for navigation and content changes.\n- Make custom gestures rare and understandable.\n- For supported live-TV remotes, handle guide browsing and channel navigation according to expected button meanings.\n\nTest sequential navigation and repeated Back presses from realistic depths. A television interface should remain usable without a pointer or an unexplained collection of gesture shortcuts.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/remotes"
+ },
+ "Designing for iOS": {
+  "skill": "apple-design-ios",
+  "md": "- Prioritize the main task and content on a handheld display. Keep secondary actions discoverable without filling the screen with controls.\n- Account for one- and two-handed use. Important repeated interactions should be comfortable to reach; preserve familiar swipe navigation and row actions.\n- Support both brief visits and longer sessions. Treat app switching and resumption as normal parts of use.\n- Adapt to orientation, appearance, and Dynamic Type without breaking the information hierarchy or losing context.\n- Use device capabilities to reduce effort only when they serve the task and the person grants the relevant permission.\n- Consider widgets, shortcuts, Spotlight, sharing, and Home Screen quick actions when they provide a useful entry point.\n\nFor actual screens, follow the current component guidance as well as these platform priorities. This overview does not define every control’s placement, dimensions, or availability.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios"
+ },
+ "Designing for iPhone Duo": {
+  "skill": "apple-design-ios",
+  "md": "iPhone Duo folds around a center hinge. Closed, people use the outer display, which is wider and shorter than other iPhones. Open, the inner display is larger. Between the two, the device can rest half-open like a book or stand on an edge.\n\n## Layout\n\n- Design for size classes, not poses: compact width on the outer display, regular width on the inner display. Do not build a separate layout per pose.\n- Let the existing layout grow or shrink into the available space. Avoid fixed widths and assumptions about a specific display.\n- Keep functionality and element state identical across displays. The inner display may show one extra level of the hierarchy (for example, a list and its detail side by side) when the content supports it.\n- Keep text and control sizes stable while the window changes. Prefer an even column count in grids so content divides cleanly around the fold.\n- Games fill the display in every pose. Change the aspect ratio instead of letterboxing; if padding is unavoidable, fill it with artwork.\n\n## Reserved regions\n\n- **Outer camera:** always present on the outer display, and it expands into the Dynamic Island. Side controls align with it.\n- **Inner camera:** appears only while the camera is active; the interface moves aside.\n- **Fold:** present while the device is partially open. It divides the inner display, and the center is not usable for content people must read or tap.\n- System alerts, menus, sheets, and split views already avoid the fold. Custom components must use the reserved-region API to keep important elements clear, and should move only what is necessary.\n\n## Containers\n\n- Use the system split view for list-detail structures. It collapses to one pane on the outer display and adjusts column widths around the fold.\n- Use an arrangement view when a screen already behaves like a horizontal or vertical stack (split arrangement) or a layered stack (overlay arrangement). Keep navigation containers, such as split views and tab views, outside arrangement views.\n\n## Vertical bars\n\nOn the outer display, and on the inner display in landscape, the system moves the status bar, Dynamic Island, toolbar, navigation buttons, and tab bar into a vertical rail beside the content. The inner display in portrait keeps horizontal bars.\n\n- Keep the default bar placement. The rail stays on the camera's physical edge, including in right-to-left languages, so content space is asymmetric; rely on safe areas.\n- Order rail items from the top: primary navigation (Back, Close), then prominent actions such as Done. Keep existing toolbar groups intact and use the system grouping instead of manual spacing.\n- Give every icon item both a title and a symbol. Text-only buttons stay in a horizontal bar, so minimize them.\n- Items overflow from the bottom up. Set visibility priorities for groups first, then items, so frequent actions and status badges stay visible longest.\n- Choose a compression behavior. Navigation-focused apps keep the tab bar and move toolbar items to overflow (the default); task-focused apps minimize the tab bar to keep actions available.\n- Put your own overflow actions into the system overflow menu. Use the ellipsis only for overflow.\n- Bar-less, immersive, non-scrolling screens may use the full display width if they stay clear of the Dynamic Island and status bar.\n\n## Multitasking\n\nIn Split View on the inner display, each app places its controls on its outer edge. The width available to each app varies, so respect safe areas on both sides.\n\n## Framework mapping\n\n| Concern | SwiftUI | UIKit |\n| --- | --- | --- |\n| Avoid reserved areas | `ReservedRegion` | `UIView.ReservedRegion` |\n| List and detail | `NavigationSplitView` | `UISplitViewController` |\n| Two related views | `ArrangementView` | `UIArrangementViewController` |\n| Toolbar groups | `ToolbarItemGroup` | `UIBarButtonItemGroup` |\n| Overflow order | `ToolbarItemVisibilityPriority` | `UIBarButtonItemVisibilityPriority` |\n| Rail compression | `ToolbarVerticalCompressionBehavior` | `UIVerticalBarCompressionBehavior` |\n| System overflow menu | `ToolbarOverflowMenu` | `additionalOverflowItems` |\n\n**React Native / Expo (SDK 58, iOS 27, Xcode 27.1):** prefer Expo Router `Stack` and `NativeTabs` so iOS places the bars and the rail. JS headers and custom tab bars render inside safe areas but do not follow the rail conventions. Pad content, not the scroll view, with left and right safe-area insets (the rail reserves about 84 pt), position floating views from `insets.left`/`insets.right`, and read `useWindowDimensions` at render time. Related packages: `<SplitView>` (experimental), `ArrangementView` from `@expo/ui/swift-ui`, `react-native-reserved-regions`, `expo-hinge`, and `verticalBarBehaviorIOS` on `expo-status-bar` for screens that must disable the rail.",
+  "url": "https://expo.dev/blog/supporting-iphone-duo"
+ },
+ "iOS Implementation and Review": {
+  "skill": "apple-design-ios",
+  "md": "Use this reference for an actual iPhone screen, flow, or implementation. These are author-created review procedures informed by the linked HIG topics, not an Apple certification checklist.\n\n## Define the interaction\n\nIdentify the primary task, the content it operates on, and the expected result. Separate app destinations from commands and local choices. Preserve navigation state when switching destinations, returning from a detail, or reopening the app.\n\nRead [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars), and [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) when deciding those structures. Verify current platform sections before prescribing the location of search or the appearance of navigation.\n\n## Specify meaningful states\n\nFor each state that the feature can actually enter, define visible content, available actions, and the way out. Include loading, empty, partial, error, success, and permission-denied states as relevant. Preserve entered data when an operation fails. Avoid inventing states for services the product does not use.\n\nRead [Loading](https://developer.apple.com/design/human-interface-guidelines/loading), [Feedback](https://developer.apple.com/design/human-interface-guidelines/feedback), and [Privacy](https://developer.apple.com/design/human-interface-guidelines/privacy) for the corresponding decisions.\n\n## Check adaptation\n\n| Context | Observable question |\n| --- | --- |\n| Smaller screen or landscape | Are content, navigation, and important actions still available? |\n| Accessibility text sizes | Does the layout reflow while preserving essential text and actions? |\n| Light, dark, and increased contrast | Are text, symbols, and states distinguishable over actual content? |\n| Keyboard shown or dismissed | Can people reach the active field, validation message, and next action? |\n| VoiceOver or alternate input | Can someone complete the task and understand its result? |\n| Background and return | Is the correct context restored, with truthful operation state? |\n| Long translation or RTL | Do labels fit and directional relationships retain their meaning? |\n| iPhone Duo closed, open, partially open, and in Split View | Does content stay clear of the vertical bar rail and the fold, and do state and scroll position survive folding? See [Designing for iPhone Duo](designing-for-iphone-duo.md). |\n\nUse [Layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), and [Right to left](https://developer.apple.com/design/human-interface-guidelines/right-to-left) for platform-specific recommendations, including exact target and text-size guidance.\n\n## Implement and report\n\nKeep the chosen framework and deployment target. Map system semantics into that framework, use native components when appropriate, and verify SDK availability for new APIs or symbols. In current material design, distinguish controls and navigation from content; consult [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) before adding glass effects.\n\nValidate the changed task using the environment actually available. Report observed behavior, the smallest remaining risks, and any checks that still require a real device. Do not claim accessibility, performance, or HIG compliance solely from a screenshot or a successful compilation.\n\n\n---\n\n# Skill: apple-design-media",
+  "url": ""
+ },
+ "AirPlay": {
+  "skill": "apple-design-media",
+  "md": "- Prefer system playback and routing UI, supporting expected streaming, mirroring, and remote control behavior.\n- Send only the content people expect to the external display or speakers.\n- Allow appropriate playback to continue while the device locks or the app backgrounds.\n- Avoid interrupting another app merely because your app opens.\n- Keep other app tasks available during playback where possible.\n\nUse approved AirPlay naming and assets according to the source. Do not create a custom branded routing button without checking the current restrictions and system alternatives.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/airplay"
+ },
+ "Live Photos": {
+  "skill": "apple-design-media",
+  "md": "- Keep the motion, audio, and still-photo parts intact and apply adjustments consistently across frames.\n- Distinguish Live Photos from still images using the established badge treatment.\n- Show downloading and playable states clearly.\n- Preserve rich content when sharing to compatible destinations and provide a suitable still fallback elsewhere.\n\nTest the complete media object rather than only its preview frame. A successful still-image export does not prove that motion and sound remain available.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/live-photos"
+ },
+ "Live-viewing apps": {
+  "skill": "apple-design-media",
+  "md": "- Make live content prominent and visibly distinguish it from on-demand content.\n- Reduce the steps needed to begin watching and give immediate feedback when changing channels.\n- Keep audio consistent with the current viewing context.\n- Let people browse a program guide while retaining access to current playback.\n- Expose recording controls and future-program scheduling in the relevant content views.\n\nReview live, delayed, recorded, and unavailable program states. A clear program guide needs current timing, understandable categories, and a fast return to watching.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/live-viewing-apps"
+ },
+ "Photo editing": {
+  "skill": "apple-design-media",
+  "md": "- Fit the extension into the system Photos editing experience, preserving its existing top toolbar.\n- Let people preview changes before completion.\n- Confirm cancellation when edits would otherwise be lost.\n- Use the app’s icon for the extension and preserve the original media through the platform’s editing model.\n\nReview commit and cancel as distinct paths. Do not add competing navigation chrome or make an edit permanent merely because the preview was displayed.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/photo-editing"
+ },
+ "Playing audio": {
+  "skill": "apple-design-media",
+  "md": "- Choose audio-session behavior that fits the app’s role and respects silence, volume, routing, and other playback.\n- Use system volume controls; do not change the person’s overall volume unexpectedly.\n- Decide how interruptions, headphone changes, backgrounding, and resumption affect playback.\n- Support external controls when the app is the appropriate playback target.\n- Use custom controls only for needs the system player cannot serve.\n\nFor spatial experiences, place and vary sound deliberately. Test real route and interruption transitions; a play button’s appearance cannot verify correct audio behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/playing-audio"
+ },
+ "Playing haptics": {
+  "skill": "apple-design-media",
+  "md": "- Preserve the documented meaning of system haptic patterns.\n- Pair haptics with other feedback and use them consistently for the same events.\n- Prefer brief, purposeful effects for discrete actions; avoid unnecessary repetition.\n- Make custom haptics optional and account for devices without equivalent support.\n\nEvaluate the physical sensation on supported hardware and how it combines with sound and visuals. Haptics should reinforce a meaningful event, not become the only way to discover a result or an obstacle.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/playing-haptics"
+ },
+ "Playing video": {
+  "skill": "apple-design-media",
+  "md": "- Prefer the system player and expected playback interactions.\n- Preserve the video’s original aspect ratio and use appropriate presentation modes.\n- Start expected content promptly, restore suitable playback position, and avoid redundant confirmation before resuming.\n- Prevent conflicting audio as presentation changes.\n- Return to relevant content when playback ends or exits, including immediate exits.\n\nConsider Picture in Picture, accessibility, external controls, and platform-specific video presentation. Check real playback and transitions instead of relying only on a poster image and transport controls.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+ },
+ "SharePlay": {
+  "skill": "apple-design-media",
+  "md": "- Make a shared activity easy to discover, describe, and join with minimal preparatory work.\n- Preserve synchronized shared state while keeping private information and personal presentation choices separate.\n- Handle participants joining, leaving, and returning smoothly.\n- Explain access requirements and reduce unnecessary delays for nonsubscribers where possible.\n- In visionOS, choose an appropriate spatial arrangement for the activity.\n\nTest a real multi-person session when available. Decide which changes affect everyone and which stay personal; synchronization alone does not make that distinction understandable.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/shareplay"
+ },
+ "ShazamKit": {
+  "skill": "apple-design-media",
+  "md": "- Use audio recognition for a clear task such as identification or a synchronized experience.\n- End recording as soon as enough audio has been captured.\n- Let people opt into adding recognized songs to their iCloud library.\n\nMake listening, recognition, and completion states understandable. Distinguish recognizing a sound from permission to retain it or modify a person’s library.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/shazamkit"
+ },
+ "Context menus": {
+  "skill": "apple-design-menus",
+  "md": "- Offer a small set of actions directly relevant to the targeted item.\n- Keep these actions available through a discoverable route in the main interface too.\n- Hide unavailable contextual items and keep submenus to one level where needed.\n- Order and group commands by usefulness; show keyboard shortcuts in main menus instead of context menus.\n- Use a preview that makes the target clear on supported platforms.\n\nOn iOS and iPadOS, choose an edit menu or a context menu for an item rather than attaching both. Account for destructive consequences without making every ordinary interaction interruptive.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+ },
+ "Dock menus": {
+  "skill": "apple-design-menus",
+  "md": "- Use custom Dock menu items for high-value actions or content people may want without first activating the app.\n- Preserve system-provided items and make custom actions accessible elsewhere too.\n- Keep labels immediately understandable in the limited context of the Dock.\n\nThis is a Mac-specific entry point. iPhone and iPad use Home Screen quick actions for a related experience, with their own guidance. Do not build a second, inconsistent command vocabulary for an action that already exists in the app.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/dock-menus"
+ },
+ "Edit menus": {
+  "skill": "apple-design-menus",
+  "md": "- Prefer the native edit menu and established gestures for selected content.\n- Include relevant standard commands and place custom commands near related system actions.\n- Allow copying useful noneditable text, and support undo and redo where possible.\n- Remove or disable commands according to context and platform behavior.\n- Keep custom command names short and distinguish different kinds of deletion when needed.\n\nTest actual text and nontext selections. Reimplementing editing in a decorative custom toolbar can omit familiar commands, data detection, and input behavior people already rely on.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/edit-menus"
+ },
+ "Home Screen quick actions": {
+  "skill": "apple-design-menus",
+  "md": "- Offer a small set of valuable tasks that benefit from launching directly into the right context.\n- Use succinct labels and familiar symbols rather than emoji in place of interface icons.\n- Dynamic actions may reflect recent content, but changes should remain predictable.\n- Take the person to the intended task or content immediately after activation.\n\nChoose actions by repeated usefulness, not by how many features the app can expose. Review what happens when personalized content is unavailable, deleted, or requires authentication.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/home-screen-quick-actions"
+ },
+ "Menus": {
+  "skill": "apple-design-menus",
+  "md": "- Label commands concisely and consistently, using familiar action meanings and the platform’s capitalization conventions.\n- Add an ellipsis when completing the command requires further information, rather than merely because another view appears.\n- Group related commands, prioritize important work, and keep submenus shallow.\n- Show current states clearly with appropriate labels or checkmarks.\n- Keep icon treatment consistent within groups and use icons purposefully.\n\nRead the relevant menu-type guidance before handling unavailable commands: a menu bar and a context menu do not use identical visibility rules. Review menu content for each selection and mode.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/menus"
+ },
+ "The menu bar": {
+  "skill": "apple-design-menus",
+  "md": "- Preserve the standard menu set and expected order on Mac and supported iPad versions.\n- Keep menu items stable as state changes; show unavailable commands appropriately instead of reshuffling the structure.\n- Support established shortcuts and use concise menu titles.\n- Add app-specific menus only for meaningful command groups, ordered to reflect the app’s work.\n- Provide expected View and Window behavior even in relatively simple apps.\n\nFor Mac menu-bar extras, let people choose their presence and avoid depending on an extra as the only route to functionality. Consult current platform sections for exact menu contents and system-managed items.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
+ },
+ "Column views": {
+  "skill": "apple-design-navigation",
+  "md": "- Use columns to browse a hierarchy one level at a time, beginning with the root in the first column.\n- Selecting a parent should expose its children in the next column while retaining the surrounding path.\n- Let people resize columns and consider showing useful detail when the selected item has no children.\n- For iPadOS or visionOS hierarchy, evaluate a split view instead.\n\nChoose this pattern for deliberate hierarchical browsing, not for unrelated side-by-side cards. Verify long names, deep levels, selection, and keyboard navigation with representative data.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/column-views"
+ },
+ "Outline views": {
+  "skill": "apple-design-navigation",
+  "md": "- Use an outline for hierarchical rows, with hierarchy in the first column; use a plain table for nonhierarchical data.\n- Provide descriptive column headings, useful sorting, and resizable columns where appropriate.\n- Preserve expanded and collapsed state so returning to the view does not erase the person’s work.\n- Make nested expansion efficient and offer search for large hierarchies.\n- Keep cell text readable; consider middle truncation for identifiers where both ends matter.\n\nReview selected, expanded, edited, and filtered states together. Additional attribute columns should supplement the hierarchy without creating competing indentation systems.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/outline-views"
+ },
+ "Page controls": {
+  "skill": "apple-design-navigation",
+  "md": "- Use page indicators for an ordered, flat set of pages, with an unmistakable current page.\n- Keep page counts manageable even when the component technically supports many items.\n- Use simple indicator customization only when it adds meaning; avoid a collection of unrelated symbols or decorative colors.\n- On touch platforms, account for scrubbing behavior rather than animating every intermediate page transition.\n- On Apple Watch, consider purposeful vertical pages with content that fits the task at a glance.\n\nDo not use dots as a substitute for a labeled hierarchy. Verify navigation, touch targets, and accessibility when the indicator is interactive rather than merely descriptive.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/page-controls"
+ },
+ "Path controls": {
+  "skill": "apple-design-navigation",
+  "md": "- Use a path control to represent a selected file or folder’s file-system location.\n- Choose the appropriate standard path style for the available space and interaction.\n- Place it within the window’s content area, following the platform guidance rather than treating it as custom window chrome.\n\nMake the displayed path correspond to the selected item or current folder. Do not use a file-system path control as a generic replacement for app navigation when the information is not actually a file hierarchy.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/path-controls"
+ },
+ "Search fields": {
+  "skill": "apple-design-navigation",
+  "md": "- Make the searchable scope understandable through placement and concise placeholder text.\n- Offer useful suggestions, completions, and filtering; begin results as typing progresses when feasible.\n- Start with a broad scope and make narrower scopes or tokens understandable.\n- On iOS, choose among a discovery-oriented search tab, a quick search button, toolbar search, or an inline field according to the task.\n- On iPad and Mac, distinguish global toolbar search from filtering inside a sidebar, and adapt placement as windows resize.\n\nConsult the current page’s platform sections before prescribing top or bottom placement. Search location should express its relationship to the content, not follow an outdated universal rule.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/search-fields"
+ },
+ "Searching": {
+  "skill": "apple-design-navigation",
+  "md": "- Give search a prominent place when it is a primary task, and avoid requiring people to guess among disconnected search entry points.\n- Keep the current scope visible and provide relevant suggestions or refinements.\n- Consider privacy before showing previous queries or personalized suggestions.\n- Support finding within a document separately from searching the whole app when both are useful.\n- Consider Spotlight, file metadata, system open/save interfaces, and Quick Look for discoverable document content.\n\nSpecify what a result opens and how the person returns to the query. Review no-results and restricted-content behavior along with the successful path so search remains useful beyond an ideal query.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/searching"
+ },
+ "Sidebars": {
+  "skill": "apple-design-navigation",
+  "md": "- Use a sidebar when the available space and hierarchy benefit from persistent navigation. Consider a tab-based structure first on iOS and iPadOS.\n- Keep labels concise, group related destinations, and generally limit visible hierarchy to two levels.\n- Offer hiding or customization when useful, with a clear way to restore navigation.\n- Adapt visibility as windows narrow without losing the selected destination.\n- Avoid putting critical Mac actions at the bottom, where a moved window may hide them.\n\nRead current appearance guidance for content extending beneath the sidebar. Choose sidebar styling according to its actual container and platform rather than copying a translucent panel into every layout.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars"
+ },
+ "Split views": {
+  "skill": "apple-design-navigation",
+  "md": "- Use adjacent panes to expose related levels of hierarchy or useful supplementary content.\n- Keep the current selection visibly identified in panes that lead to the detail view.\n- Define how panes collapse and reappear at compact, narrow, and intermediate widths, preserving the person’s context.\n- Set sensible pane limits and offer multiple ways to reveal hidden panes when needed.\n- Support drag and drop between panes when the task benefits.\n\nCheck each platform’s expected structure. On visionOS, related supplementary information often belongs beside content instead of in a new window. A split view should reveal relationships, not merely divide the canvas into arbitrary columns. On iPhone Duo the system split view collapses to one pane on the outer display and adjusts its columns around the fold, so prefer it to a custom two-pane layout.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+ },
+ "Tab bars": {
+  "skill": "apple-design-navigation",
+  "md": "- Use tabs for top-level destinations. Put commands in action controls instead of making them look like destinations.\n- Keep destinations available even when their content is empty; explain the state inside the destination.\n- Preserve each tab’s navigation context and keep the navigation structure stable as people move through sections.\n- Include descriptive labels and recognizable symbols. Use badges selectively for significant information.\n- Choose enough tabs for the app’s real structure while avoiding overflow and unnecessary fragmentation.\n\nCheck current platform behavior before specifying placement or customization. iPad can combine tab and sidebar navigation; a fixed rule that every iPad app must begin with a permanent sidebar is not supported by the current guidance. On iPhone Duo the system moves the tab bar into a vertical rail beside the content on the outer display and in landscape; keep the default placement and give each tab a title and a symbol ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)).",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+ },
+ "Tab views": {
+  "skill": "apple-design-navigation",
+  "md": "- Use a tab view for closely related panes occupying the same area, especially in desktop interfaces.\n- Keep each pane’s controls scoped to its own content and label tabs by their contents.\n- Avoid replacing the tab selector with a pop-up button, and keep the number of tabs manageable; the source advises no more than six.\n- Preserve sensible margins around an inset tab view where the platform expects them.\n\nDistinguish this component from top-level app tab bars and from platform-specific paging presentations. Read the platform section before mapping a framework’s similarly named view to a visual design.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/tab-views"
+ },
+ "Toolbars": {
+  "skill": "apple-design-navigation",
+  "md": "- Select frequently needed commands and navigation deliberately. Move secondary actions into an appropriate menu instead of overcrowding the bar.\n- Group controls by role and relationship. Keep navigation and critical commit or close actions in clear, familiar groups.\n- Use standard Back and Close behavior and meaningful content or window titles.\n- Prefer system symbols and toolbar components; distinguish a key action through appropriate prominence.\n- Support customization on iPad or Mac when it benefits repeated work.\n\nVerify current platform placement and grouping rules. Reduce unnecessary backgrounds and tinting that compete with the system material. If toolbars hide for immersive content, preserve an obvious way to reveal essential controls. On iPhone Duo toolbars can become a vertical rail: put Back or Close first, keep groups intact, pair every icon with a title, and set visibility priorities so overflow removes the least important items first ([Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)).",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+ },
+ "Collaboration and sharing": {
+  "skill": "apple-design-patterns",
+  "md": "- Make the Share entry point easy to find and use system sharing or collaboration surfaces.\n- Offer a small, understandable set of access and permission options.\n- Distinguish sending a copy from collaborating on shared content.\n- Once collaboration begins, expose the relevant collaboration controls and participant context.\n- Add custom actions or event notifications only when they improve the shared task.\n\nSpecify who can access or edit the item and how people manage that access later. Review the transition from private content to collaboration instead of assuming that choosing a destination establishes the desired permissions.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing"
+ },
+ "Drag and drop": {
+  "skill": "apple-design-patterns",
+  "md": "- Support drag and drop where it naturally moves or copies content, with a discoverable alternative.\n- Make accepted destinations and expected results visible during the drag.\n- Choose appropriate representations, preferring the richest format the destination can use.\n- Preserve selection and provide feedback for transfers, rejected drops, or failures; support undo when feasible.\n- Respect platform copy-versus-move conventions, including copying across apps.\n\nTest multi-item operations, autoscroll, cancelled drops, and content from other applications. Dragging is a data operation with recovery semantics, not merely an animation.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop"
+ },
+ "Entering data": {
+  "skill": "apple-design-patterns",
+  "md": "- Request only the information the task needs and use permitted system data to avoid asking for it again.\n- Prefer appropriate choices, paste, or drag and drop over unnecessary typing.\n- Clearly identify required fields and expected formats.\n- Protect private entry and avoid prepopulating a password yourself.\n- Validate at useful moments with actionable feedback.\n\nKeep data entry proportional to the device and context. Distinguish helping people use system credential features from inserting credentials into a custom form, and preserve the person’s work when a field needs correction.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/entering-data"
+ },
+ "Feedback": {
+  "skill": "apple-design-patterns",
+  "md": "- Communicate current state, available actions, and results where people are already working.\n- Use more than one channel for essential feedback so color, sound, or haptics are not the only explanation.\n- Reserve interruptive alerts for critical, actionable information.\n- Warn about unexpected irreversible loss, and confirm significant completion when useful.\n- Explain unavailable commands in a way that helps the person proceed.\n\nMatch the strength and location of feedback to consequence and urgency. Routine success rarely needs a modal interruption, while a silent failure can leave people uncertain whether their action happened.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/feedback"
+ },
+ "File management": {
+  "skill": "apple-design-patterns",
+  "md": "- Integrate with the platform’s document model and familiar create, open, save, and preview interfaces.\n- Generally autosave periodically while editing, when closing a file, and when switching apps. Keep unsaved and conflicting states understandable.\n- Design local save, cloud synchronization, and failure as distinct states when relevant; preserve pending work and provide recovery before closing would lose it.\n- Use Quick Look for previews where appropriate, including content the app cannot edit.\n- If a custom browser is necessary, preserve expected file-system relationships and relevant document filtering.\n- Let people choose export or move destinations and appropriate save details.\n\nConsider how documents are opened from outside the app, renamed, relocated, and revisited. A custom in-app gallery should not break the person’s understanding of files stored elsewhere in the system.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/file-management"
+ },
+ "Going full screen": {
+  "skill": "apple-design-patterns",
+  "md": "- Offer full-screen use when it supports focused content or work, using system behavior where available.\n- Preserve essential commands and provide a familiar way to reveal hidden controls.\n- Let people decide when to enter or leave and resume their prior context after switching away.\n- Adapt layout without unnecessarily changing display modes or forcing window sizes.\n\nDistinguish full-screen windows from visionOS immersion and from platforms where apps already occupy the display. Do not hide all navigation permanently in pursuit of a cleaner screenshot.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/going-full-screen"
+ },
+ "Launching": {
+  "skill": "apple-design-patterns",
+  "md": "- Reach usable content quickly and restore the previous working state when appropriate.\n- If a launch screen is required, make it resemble the initial interface to create a smooth transition.\n- Keep launch screens free of promotional content and text that cannot adapt appropriately.\n- Place an optional branded introduction in onboarding rather than delaying every launch.\n\nReview cold launch, relaunch, and returning from interruption separately. In spatial experiences, consider starting in Shared Space; in live media, consider whether immediate playback fits the expected task.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/launching"
+ },
+ "Loading": {
+  "skill": "apple-design-patterns",
+  "md": "- Present useful content as early as possible and keep unrelated work available while loading proceeds.\n- Move large downloads into the background when feasible.\n- Explain unavoidable waits with appropriate progress and meaningful context.\n- For games, a tailored loading view may support the experience, but it should not hide whether work is advancing.\n- On Watch, minimize the need to show a loading indicator at all.\n\nSpecify partial content, failed loading, retry, and cancellation where applicable. The best loading design often comes from changing when work occurs rather than decorating a blocking screen.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/loading"
+ },
+ "Multitasking": {
+  "skill": "apple-design-patterns",
+  "md": "- Treat switching apps as normal, preserving enough context for a smooth return.\n- Pause work that depends on the person’s active attention while allowing suitable user-initiated operations to finish in the background.\n- Handle audio interruptions deliberately and use notifications sparingly.\n- Adapt to supported multitasking and window configurations without interfering with system controls.\n- In visionOS, do not equate looking away from video with an instruction to pause it.\n\nReview foreground, background, inactive, and restored states. Define which operations continue and which pause based on the task rather than applying a blanket rule.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/multitasking"
+ },
+ "Offering help": {
+  "skill": "apple-design-patterns",
+  "md": "- Derive help from the task or unfamiliar feature, avoiding explanations of standard interactions people already know.\n- Prefer brief, actionable contextual tips with appropriate display conditions.\n- Use consistent language and inclusive illustrations.\n- For tooltips, describe the indicated control’s result without simply repeating its name.\n\nOffer a path to deeper help only when necessary. Repeated tips should not cover important controls or interrupt an established workflow; evaluate who needs each tip and when it stops being useful.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/offering-help"
+ },
+ "Onboarding": {
+  "skill": "apple-design-patterns",
+  "md": "- Let people learn through useful interaction, with optional contextual tips where possible.\n- Keep any prerequisite introduction brief and focused on the app’s particular experience.\n- Defer nonessential setup, customization, purchase requests, and ratings until people have experienced value.\n- Avoid making large downloads or licensing text dominate the first-use flow.\n- Explain a necessary permission at the point where the core experience depends on it.\n\nSeparate onboarding from launch. Design a clear path into the product and a way to skip optional education; do not require people to memorize a tour before doing a task.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding"
+ },
+ "Printing": {
+  "skill": "apple-design-patterns",
+  "md": "- Expose printing where the content supports it, using the system interface.\n- Present relevant options and clarify dependencies between them.\n- Keep advanced controls separate from frequent choices and preview effects when useful.\n- Store document-specific settings with the document where appropriate.\n\nChoose custom print controls only for options the system does not provide. Review page content and document state, not just the placement of a Print button.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/printing"
+ },
+ "Ratings and reviews": {
+  "skill": "apple-design-patterns",
+  "md": "- Request a rating after meaningful engagement, at a pause that does not interrupt work or play.\n- Prefer the system prompt and avoid repeated pressure.\n- Let people continue using the app regardless of whether they respond.\n- Consider the tradeoff before resetting a store summary rating.\n\nTreat the prompt as an occasional request after value, not part of launch or mandatory onboarding. Check current system behavior and policies before assuming the prompt will appear on every request.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews"
+ },
+ "Settings": {
+  "skill": "apple-design-patterns",
+  "md": "- Choose good defaults and offer settings only when customization serves a real need.\n- Keep task-specific options close to the task and infrequently changed general settings in the expected settings area.\n- Respect system preferences instead of duplicating them unnecessarily.\n- Avoid using settings as a substitute for obtaining information appropriately during the task.\n- On Mac, follow the established settings menu and window conventions.\n\nReview whether a proposed setting resolves a valid difference in needs or merely transfers an unfinished design decision to the person.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/settings"
+ },
+ "Undo and redo": {
+  "skill": "apple-design-patterns",
+  "md": "- Make reversal available for meaningful actions, including multiple steps when appropriate.\n- Describe what will be undone or redone and make the result visible.\n- Preserve standard gestures, menus, and shortcuts.\n- Consider reverting a meaningful group of changes when that matches the person’s task.\n- Add dedicated buttons only where their visibility improves access.\n\nReview the granularity of each undo step and the state after repeated reversal. A forgiving design needs predictable outcomes, not just a generic Undo command whose target is unclear.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/undo-and-redo"
+ },
+ "Designing for iPadOS": {
+  "skill": "apple-design-platforms",
+  "md": "- Use the display to expose meaningful content and related work together. Reduce unnecessary full-screen transitions and modal interruptions.\n- Adapt density to viewing distance and input precision rather than simply enlarging an iPhone layout.\n- Support touch, keyboard, pointer, Pencil, and combinations of inputs where relevant. An attached accessory should enhance the same task.\n- Plan for multitasking, window changes, orientations, large text, and different appearances. Preserve selection and working context during adaptation.\n- Include useful inter-app operations such as drag and drop when the content supports them.\n\nConsult current windowing and navigation guidance for the target OS. A large display does not imply that the app always has a wide window, and pointer support does not remove the need for comfortable touch interaction.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados"
+ },
+ "Designing for macOS": {
+  "skill": "apple-design-platforms",
+  "md": "- Favor efficient work with multiple windows and apps. Use available space to reduce unnecessary navigation depth while keeping content readable.\n- Support window movement, resizing, hiding, restoration, and full-screen use through familiar system behavior.\n- Expose commands in the menu bar, with standard keyboard shortcuts and keyboard-only operation where possible.\n- Provide precise pointing interactions for selection and editing, including sensible behavior when windows become inactive.\n- Let people adapt relevant toolbars, views, and presentation to their work style.\n\nReview a Mac design as a desktop workflow: opening content, switching windows, using commands, editing, and returning later. Ported touch layouts often need changes to command placement, density, and navigation even when the underlying task is identical.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos"
+ },
+ "Designing for tvOS": {
+  "skill": "apple-design-platforms",
+  "md": "- Design for reading and choosing content from across a room, using clear hierarchy and generous, legible artwork and text.\n- Use the system focus model. People should always understand which item their remote will activate, and layouts need room for focus effects.\n- Preserve familiar remote navigation and playback gestures. Focus movement and activation should remain distinct when activation changes context.\n- Emphasize immersive media and sound while keeping navigation understandable.\n- Support shared-device use with infrequent authentication and appropriate profile changes when the active viewer changes.\n\nReview the experience with a remote at realistic viewing distance. A layout that is easy to click on a computer may still be difficult to navigate sequentially or read on a television.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-tvos"
+ },
+ "Designing for watchOS": {
+  "skill": "apple-design-platforms",
+  "md": "- Deliver essential information and a focused action within a short glance or a few interactions.\n- Keep hierarchy shallow. Use the Digital Crown for familiar vertical navigation or appropriate inspection of values.\n- Treat complications and notifications as substantial parts of the product experience; they may be used more often than the app itself.\n- Make the app independently useful while allowing system surfaces to lead directly to relevant detail.\n- Show timely, contextually relevant information, and keep text and controls usable while people are moving.\n- Plan for Always On behavior with readable essential content, reduced activity, and appropriate protection of personal information.\n\nAvoid translating a phone’s full workflow to the wrist. Choose a smaller task and make it complete, with meaningful status and a clear result.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos"
+ },
+ "Mac Catalyst": {
+  "skill": "apple-design-platforms",
+  "md": "- Begin with an iPad app that already handles keyboard input, drag and drop, multitasking, and multiple windows well.\n- Choose the intended Catalyst idiom deliberately. Audit typography, image sizing, layout assumptions, and custom appearance after that choice.\n- Preserve access to destinations that were previously exposed by an iPad tab bar; provide familiar Mac routes for navigation.\n- Move appropriate commands into the toolbar and menu system. Reconsider bottom-edge or side controls in favor of a natural desktop working order.\n- Adapt pointer and keyboard interactions and provide a platform-appropriate app icon.\n\nCheck the live source and SDK for idiom-specific behavior. A successful build does not verify that the port has suitable control density, command organization, or window behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/mac-catalyst"
+ },
+ "Action sheets": {
+  "skill": "apple-design-presentation",
+  "md": "- Present choices related to an action the person deliberately initiated.\n- Keep titles, optional explanations, and the action list short enough to avoid unnecessary scrolling.\n- Clearly distinguish destructive choices and provide cancellation when appropriate to prevent unwanted loss.\n- Use the platform’s native confirmation-dialog or action-sheet presentation.\n\nOn Apple Watch, keep the total button count especially small; the source recommends no more than four including Cancel. Do not use an action sheet to deliver an unrelated urgent warning, which calls for different presentation semantics.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+ },
+ "Activity views": {
+  "skill": "apple-design-presentation",
+  "md": "- Use the standard Share action to present context-appropriate sharing and other available activities.\n- Avoid duplicating common actions already supplied by the system.\n- Give custom activities concise titles and recognizable symbols.\n- Keep share or action extensions focused and familiar, without stacking additional modal interfaces above them.\n- Represent lengthy work in the main app when appropriate.\n\nReview what is actually being shared, including selection, file type, and any permission choices. Sharing a copy and inviting collaboration may need different options even when they begin in the same system surface.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/activity-views"
+ },
+ "Alerts": {
+  "skill": "apple-design-presentation",
+  "md": "- Reserve alerts for critical information requiring immediate attention or an important decision.\n- Avoid routine informational alerts, launch-time interruptions, and confirmations for ordinary actions that can be undone.\n- Use a clear title and add explanatory text only when it contributes information.\n- Label buttons with the actual action. Provide a safe cancellation path for destructive choices and use roles accurately.\n\nFor choices following an intentional action, consider an action sheet instead. Verify dismissal, default action, and focus on the target platform; visual emphasis should not make a harmful choice the accidental default.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+ },
+ "Modality": {
+  "skill": "apple-design-presentation",
+  "md": "- Use a modal presentation only when isolating attention has a clear benefit.\n- Keep the task bounded and identifiable, with an obvious way to finish or leave.\n- Avoid a nested application experience inside repeated modal layers.\n- Confirm dismissal only when needed to avoid meaningful data loss; otherwise preserve a simple exit.\n- Close an existing modal before presenting another where possible.\n\nFor complex, sustained work, consider ordinary navigation or a dedicated full-screen experience. Specify what is saved, cancelled, or retained on dismissal instead of leaving the meaning of Close ambiguous.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/modality"
+ },
+ "Panels": {
+  "skill": "apple-design-presentation",
+  "md": "- Use a Mac panel for supplementary controls or inspection related to the active document or selection.\n- Favor simple adjustments and a concise descriptive title.\n- Show, hide, and update the panel according to the working context.\n- Keep panel behavior distinct from document windows, including menu-list and minimization behavior.\n- Prefer standard panel styling; use a small HUD treatment only where it suits the experience.\n\nChoose a panel when people need to adjust values repeatedly while observing the main content. A modal sheet would unnecessarily block that work.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/panels"
+ },
+ "Popovers": {
+  "skill": "apple-design-presentation",
+  "md": "- Use a popover for a small amount of supplementary information or functionality anchored to relevant content.\n- Keep one visible at a time and avoid presenting another layer over it.\n- Preserve work when a nonmodal popover closes automatically.\n- Keep size and placement appropriate, and transition resizing smoothly.\n- Avoid compact-view popovers on iOS and iPadOS when another presentation is more suitable.\n\nA warning is not a good popover task. Use a close or confirmation control only when it contributes needed clarity, and name the task rather than the component in user-facing help.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+ },
+ "Sheets": {
+  "skill": "apple-design-presentation",
+  "md": "- Use a sheet for a short task closely tied to the current context.\n- Make completion, cancellation, and any internal Back behavior distinct.\n- Avoid stacking sheets or using them for prolonged independent workflows.\n- On iPhone, consider appropriate detents, a grabber for resizing, and swipe dismissal.\n- On Mac, keep other windows usable and prefer a panel for repeated adjustments with live results.\n\nAccount for unsaved changes and the target platform’s presentation style. The visionOS sheet relationship differs from a phone sheet emerging from the bottom; do not universalize one animation.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+ },
+ "Windows": {
+  "skill": "apple-design-presentation",
+  "md": "- Use standard window controls and let content adapt fluidly as windows resize.\n- Open additional windows when the task benefits, and consider letting people request a new window for independent content.\n- Keep important actions accessible across window states and avoid overlap with system window controls.\n- On visionOS, distinguish windows for familiar UI from volumes for rich 3D content, retaining appropriate glass and scaling behavior.\n\nVerify current platform windowing rules and restoration. A window’s initial dimensions are only a starting point; design narrow, intermediate, inactive, and multiwindow states where supported.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/windows"
+ },
+ "Design principles": {
+  "skill": "apple-design-principles",
+  "md": "Use the eight principles as lenses for resolving a specific design tradeoff:\n\n- Purpose: prioritize the task that makes the product worth using; explain how proposed features serve it.\n- Agency: preserve freedom to explore, keep outcomes understandable, and make recovery inexpensive.\n- Responsibility: earn trust through transparent behavior and careful handling of people’s information.\n- Familiarity: build on established concepts and keep visual and interaction meanings consistent.\n- Flexibility: accommodate diverse people, inputs, devices, and contexts without losing orientation.\n- Simplicity: remove unnecessary burden while retaining the controls and information the task needs.\n- Craft: refine behavior, language, visuals, sound, and performance through realistic use and iteration.\n- Delight: choose an appropriate emotional character and express it through useful, considered interactions.\n\nApply only the lenses relevant to the decision. Explain competing benefits instead of treating these principles as a numerical score. The current source introduces this eight-principle set in its June 2026 update; older summaries may use different organizing terms.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/design-principles"
+ },
+ "ID Verifier": {
+  "skill": "apple-design-privacy-identity",
+  "md": "- Request only the identity attributes required for the in-person task, such as an age threshold rather than unnecessary personal details.\n- Distinguish Display Only and Data Transfer experiences and their implications.\n- Provide a clear control to begin verification and appropriate organization context.\n- For a visual verification flow, let the operator record the relevant confirmation.\n\nVerify current eligibility, registration, hardware, and API requirements before implementation. Designing a verification interface does not establish that an organization is authorized to collect or retain identity data.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/id-verifier"
+ },
+ "Managing accounts": {
+  "skill": "apple-design-privacy-identity",
+  "md": "- Require an account only when the core experience needs one, and delay sign-in until its benefit is clear.\n- Offer appropriate platform authentication, including Sign in with Apple or passkeys where suitable.\n- Identify only methods available in the current context and avoid confusing account credentials with a device passcode.\n- Provide an understandable account-deletion route, timing, and consequences for purchases or subscriptions.\n- Minimize entry and repeated profile selection on shared TV devices.\n\nSeparate signing out, cancelling billing, and deleting an account. People should understand which action affects access, data, and future charges.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/managing-accounts"
+ },
+ "Privacy": {
+  "skill": "apple-design-privacy-identity",
+  "md": "- Request only data needed for a clear feature, at the moment the feature requires it.\n- Explain what the information enables and how it is used; avoid unnecessary permission requests at launch.\n- Prefer on-device processing and established system protections where suitable.\n- If an explanatory screen immediately precedes the system permission alert, provide one neutral button that leads to that alert. Avoid competing actions, imitation, or wording that pressures consent; take particular care with tracking requests.\n- Keep authentication and sensitive storage within established platform mechanisms.\n\nDesign useful denied and unavailable states. Check current privacy, tracking, and distribution requirements separately; the HIG is not a complete implementation or legal checklist.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/privacy"
+ },
+ "Sign in with Apple": {
+  "skill": "apple-design-privacy-identity",
+  "md": "- Offer sign-in in exchange for understandable value, preserving a useful experience before authentication where possible.\n- Use the system button and approved branding, size, and spacing guidance.\n- Respect private relay addresses and do not ask people to supply an additional password for this method.\n- Distinguish required information from optional profile details and defer optional requests.\n- Make existing-account linking and the signed-in state clear when relevant.\n\nCheck current implementation and platform requirements. A successful sign-in should lead to the intended task rather than a second unexplained registration flow.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple"
+ },
+ "Augmented reality": {
+  "skill": "apple-design-spatial",
+  "md": "- Offer AR only on capable devices and provide clear coaching for tracking and surface discovery.\n- Integrate placed objects promptly, using convincing scale, lighting, and environmental relationships.\n- Prefer familiar direct manipulation with sufficient interaction tolerance.\n- Keep instructions and controls understandable without filling the physical scene with text.\n- Account for varying environments, comfort, and physical safety, introducing movement gradually.\n\nDesign placement failure, lost tracking, offscreen objects, and recovery. Use official AR badges as specified. Validate real-world behavior rather than treating one successful placement as proof of a robust experience.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/augmented-reality"
+ },
+ "Designing for visionOS": {
+  "skill": "apple-design-spatial",
+  "md": "- Choose windows, volumes, and immersion based on the experience rather than using 3D everywhere.\n- Use windows for contained, familiar tasks and reserve distinctive spatial moments for content that benefits.\n- Support comfortable eye-and-hand interaction, alternate inputs, and accessibility needs.\n- Use spatial audio and shared activities when they deepen the task meaningfully.\n- Prioritize physical and visual comfort and continued awareness of the surroundings.\n\nValidate the spatial relationship between content, controls, and the wearer. A flat mockup cannot establish viewing distance, targeting comfort, or safe transitions between immersion levels.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos"
+ },
+ "Eyes": {
+  "skill": "apple-design-spatial",
+  "md": "- Treat looking as targeting, with appropriate system hover feedback and a separate intentional activation when required.\n- Use standard components and provide alternate interaction methods.\n- Keep targets well spaced, comfortably placed, and visually distinguishable.\n- Avoid distracting full-field patterns or abrupt custom hover changes.\n- For a composite target, provide a coherent shape the system can highlight.\n\nTest any custom hover delay and expanded state. Do not infer consent to an action merely from gaze or design around an assumption that the app receives unrestricted eye-tracking information.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/eyes"
+ },
+ "Immersive experiences": {
+  "skill": "apple-design-spatial",
+  "md": "- Distinguish Shared Space from Full Space and choose mixed, progressive, or full immersion intentionally.\n- Prefer an approachable initial experience and reserve deeper immersion for meaningful content.\n- Keep key moments accessible at more than one immersion level where possible.\n- Preserve comfort through restrained motion, appropriate passthrough, and a grounded environment.\n- Avoid encouraging physical movement while the real environment is obscured.\n\nDesign entry, exit, interruption, and recentering as part of the experience. Do not require immersion merely to reach ordinary controls or assume that a full-surrounding image creates a convincing spatial environment.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/immersive-experiences"
+ },
+ "Ornaments": {
+  "skill": "apple-design-spatial",
+  "md": "- Use an ornament for persistent controls related to a visionOS window without crowding its content.\n- Prefer system toolbars and tab bars when they already support the need.\n- Keep the ornament’s position connected to the window and balance multiple ornaments carefully.\n- Avoid making its width exceed the associated window without good reason.\n- Consider borderless buttons and a stable visible presentation.\n\nReview placement and targeting at actual scale. An ornament should support the window’s task, not become an independent floating navigation system with unclear ownership.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/ornaments"
+ },
+ "Spatial layout": {
+  "skill": "apple-design-spatial",
+  "md": "- Center important content within comfortable view and avoid attaching ordinary content rigidly to head movement.\n- Use depth cues and hierarchy accurately; do not add depth to text without a clear purpose.\n- Choose fixed or dynamic scale based on whether the object represents a real physical size.\n- Leave sufficient spacing for eye targeting and minimize required body movement.\n- Avoid excessive windows and preserve system recentering behavior.\n\nReview spatial layout from the wearer’s position, including near and far content. Useful depth should clarify relationships rather than produce decorative layers that strain focus.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout"
+ },
+ "Always On": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Retain glanceable essential information while reducing nonessential brightness and motion.\n- Hide sensitive details and consider carefully which personal information remains useful and appropriate.\n- Keep the layout recognizable between active and resting states.\n- Transition animation naturally into its resting presentation.\n\nVerify current device support and the specific system surface involved. Always On is a low-power, privacy-sensitive state; it is not permission to keep the full active interface continuously animating.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/always-on"
+ },
+ "App Clips": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Complete one useful task or provide a meaningful demo immediately in a small, focused experience.\n- Launch into the context that triggered the clip and avoid unnecessary accounts, setup, or web-based detours.\n- Offer appropriate privacy-preserving payment and sign-in options when needed.\n- Recommend the full app only at a helpful moment without obstructing completion.\n- Keep notifications tightly related to the task.\n\nConsult current invocation, size, asset, and printed-code requirements. An App Clip should provide real value independently of an installation pitch, and physical codes need their own production verification.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/app-clips"
+ },
+ "App Shortcuts": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Expose common, valuable actions with clear parameters and familiar vocabulary.\n- Consider current app schemas for functionality the system already models.\n- Keep voice interactions short and provide enough result context for audio-only use.\n- Make shortcuts discoverable and use brief natural activation phrases.\n- Avoid forcing a long conversation for a task that should be quick.\n\nSpecify missing-information behavior and what happens after completion. Verify current App Intents and platform availability instead of assuming every app action can run in every system context.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/app-shortcuts"
+ },
+ "Complications": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Choose essential, changing information suitable for repeated glances at the watch face.\n- Support relevant families and consider distinct complications when people value different data.\n- Deep-link each complication to the corresponding detail.\n- Keep privacy and update timing deliberate, and supply useful static placeholders.\n- Inspect tinted presentations and choose ring or gauge styles that match the data.\n\nVerify current family specifications and minimum visual detail. A complication should be identifiable and useful without requiring the app to open each time the wrist is raised.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/complications"
+ },
+ "Controls": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Use system controls for valuable actions or toggles available from Control Center, the Lock Screen, or Action button.\n- Choose descriptive symbols and accurate state labels, updating them after changes or completion.\n- Provide required parameters and placeholders so the system can present the action coherently.\n- Protect sensitive locked-device information and require authentication for security-affecting actions.\n\nKeep simple actions useful without an unnecessary app launch. Check current capability and rendering requirements, and distinguish an action button from a toggle whose displayed state must remain synchronized.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/controls"
+ },
+ "Live Activities": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Use a Live Activity for an event or task with a meaningful beginning and end.\n- Focus on essential evolving information and appropriate quick interactions, avoiding advertisements and sensitive content.\n- Design each applicable compact, minimal, expanded, Lock Screen, and cross-device presentation.\n- Keep layouts readable and stable as values change, adapting to supported dimensions.\n- Make the end state and opening destination appropriate to the activity.\n\nConsult current platform availability, update limits, and interaction guidance. Do not imply the app owns Dynamic Island or add in-app decorations that point toward it.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities"
+ },
+ "Managing notifications": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Request permission in a context that explains the value of notifications.\n- Respect Focus, delivery preferences, and the person’s ability to adjust notification behavior.\n- Classify urgency honestly; reserve Time Sensitive for information that truly matters at that moment.\n- Obtain the appropriate opt-in for promotional notifications and never classify marketing as Time Sensitive.\n- Make notification settings understandable within the app.\n\nSeparate permission, subscription categories, and message content. Repeated pressure after denial is not a substitute for a useful alternative inside the app.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/managing-notifications"
+ },
+ "Notifications": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Send concise, valuable information rather than repeated reminders to use the app.\n- Avoid sensitive content and provide a meaningful generic preview when details are hidden.\n- Offer contextual, preferably nondestructive actions that do more than merely open the app.\n- Handle foreground delivery without duplicating the app’s own visible feedback.\n- Keep unread badges truthful and avoid relying on them for essential information.\n\nDesign the destination and result of each action. Use an in-context error or appropriate alert for a current task failure instead of treating notifications as a general error-reporting surface.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/notifications"
+ },
+ "Siri": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Integrate popular actions and relevant content using terminology people recognize in the app.\n- Prefer built-in responses when they already communicate the result.\n- Write concise responses that work audibly and visually, using device-independent language where possible.\n- Explain failure and ask manageable follow-up questions rather than reading an excessive option list.\n- Keep advertising out of assistant interactions.\n\nConsult the current source and SDK for Siri capabilities and contextual integration. Do not infer universal availability from an announced feature or assume the same behavior across all devices and OS versions.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/siri"
+ },
+ "Snippets": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Use a snippet to show an action’s result or obtain a relevant confirmation in a compact system surface.\n- Keep text concise and legible, with visual content that makes the task apparent.\n- Give confirmation buttons labels that describe the actual action.\n- Coordinate custom content with the surrounding system dialogue and controls.\n\nDesign both spoken and visual context where relevant. The snippet should resolve a focused moment, not recreate a full app screen or require unexplained navigation inside a compact response.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/snippets"
+ },
+ "Top Shelf": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Highlight compelling, current, or personalized content with a direct path to play or learn more.\n- Avoid ads and prices in this Apple TV surface.\n- Use dynamic full-screen content when appropriate and provide a suitable static fallback.\n- Do not draw apparent controls into a static image.\n- Follow the specifications for the selected layout, artwork, and content count.\n\nReview both focused preview behavior and the transition into the app. Top Shelf should help people reach the advertised content rather than send them to an unrelated landing screen.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/top-shelf"
+ },
+ "Watch faces": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Share configurations that showcase useful combinations of your app’s complications.\n- Provide accurate previews and broad device compatibility where possible.\n- Handle an incompatible face gracefully.\n\nDistinguish sharing a configured system watch face from creating an arbitrary replacement watch-face renderer. Check current supported sharing behavior and available complications before promising a design can be installed as a face.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/watch-faces"
+ },
+ "Widgets": {
+  "skill": "apple-design-system-experiences",
+  "md": "- Choose a focused, recurring need with timely information and simple useful interactions.\n- Design each supported size and context deliberately; extra space should add value, not arbitrary density.\n- Keep data current within system constraints and use native date or time rendering where appropriate.\n- Make app-opening interactions lead to the exact relevant destination.\n- Preserve clarity across full-color, accented or tinted, and other applicable rendering contexts.\n\nVerify current families, margins, interactive capabilities, and privacy behavior. A widget is not a miniature copy of the app, and its visual update design must respect actual system refresh behavior.",
+  "url": "https://developer.apple.com/design/human-interface-guidelines/widgets"
+ }
+}
