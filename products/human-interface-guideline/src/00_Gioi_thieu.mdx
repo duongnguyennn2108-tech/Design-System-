@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Human Interface Guideline
+
+Storybook này dựng lại các component và nguyên tắc trong **Apple Human Interface Guidelines** (HIG) bằng React, để nhóm thiết kế và phát triển dùng chung một nguồn tham chiếu. Nội dung hướng dẫn được rút gọn từ tài liệu Apple HIG (bản kiểm tra ngày 08/09/2026), mỗi trang có link tới trang gốc của Apple.
+
+## Có gì ở đây
+
+| Mục | Nội dung |
+|---|---|
+| **Foundations** | 12 trang nền tảng: màu, chữ, bố cục, vật liệu, chế độ tối, chuyển động… |
+| **Guidelines** | 15 nhóm hướng dẫn: trợ năng, mẫu trải nghiệm, cách nhập, nền tảng, hệ thống… |
+| **Components** | 56 component chia 5 nhóm: Controls, Content, Navigation, Menus, Presentation |
+| **Liquid Glass** | Vật liệu kính của iOS 26/27, bật cho mọi component bằng nút trên thanh công cụ |
+
+## Nút trên thanh công cụ
+
+- **Liquid Glass**: Tắt / nền sáng / nền tối. Bật để xem mọi component ở giao diện kính.
+- **Độ đậm kính**: Clear / Mặc định / Tinted, giống thanh trượt độ trong suốt trong Cài đặt của iOS 27.
+
+## Cấu trúc thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `src/hig/*.tsx` | Mã nguồn component (controls, content, navigation, menus, presentation, glass) |
+| `src/hig/hig.css`, `src/hig/glass.css` | Token màu iOS và style của component, Liquid Glass |
+| `src/hig/guidance.json` | Nội dung hướng dẫn rút gọn từ tài liệu Apple HIG |
+| `src/components/<nhóm>` | Story của từng component |
+| `src/foundations`, `src/guidelines` | Trang Foundations và Guidelines |
+
+Component dùng font hệ thống của Apple (San Francisco) trên Mac và iPhone. Trên Windows trình duyệt dùng font thay thế gần giống.
